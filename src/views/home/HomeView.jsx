@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { company, yearsInBusiness } from '../../constants/company/CompanyConstants';
+import { company, yearsInBusiness } from '../../constants/companies/CompanyConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { areas } from '../../constants/areas/AreaConstants';
 import { reviews, reviewTotals } from '../../constants/reviews/ReviewConstants';

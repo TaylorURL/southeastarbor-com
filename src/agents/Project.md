@@ -5,7 +5,7 @@ Website for a family-owned tree service in Pasadena, Texas. Each page is a finis
 ## Content
 
 - All site text and lists come from `src/constants/*`. A new town is one more entry in a list. The JSON-LD is built from the same modules, so it can't drift from the page.
-- Set `stormMode` in `src/constants/company/CompanyConstants.js` to show the storm banner, with the phone number, on every page.
+- Set `stormMode` in `src/constants/companies/CompanyConstants.js` to show the storm banner, with the phone number, on every page.
 - The estimate form validates in the browser but is not wired to an endpoint yet.
 - Put photos through `scripts/photos.sh` (640, 1080 and 1600 px WebP, each under a byte cap). Commit only the WebP files.
 

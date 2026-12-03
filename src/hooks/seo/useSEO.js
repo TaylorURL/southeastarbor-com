@@ -1,6 +1,6 @@
 import { useContext, useEffect } from 'react';
 import { HeadContext } from '../../context/seo/HeadContext.js';
-import { company } from '../../constants/company/CompanyConstants.js';
+import { company } from '../../constants/companies/CompanyConstants.js';
 
 /** One call per page declares every head tag crawlers read; the build writes them into
  * the HTML. Titles get no brand suffix: search results cut them at about 60 characters. */

@@ -22,11 +22,11 @@ export const routes = [
   { path: '/services/:slug', ...page(() => import('../../views/services/ServiceDetailView.jsx')) },
   { path: '/service-areas', ...page(() => import('../../views/areas/ServiceAreasView.jsx')) },
   { path: '/service-areas/:slug', ...page(() => import('../../views/areas/AreaDetailView.jsx')) },
-  { path: '/about', ...page(() => import('../../views/company/AboutView.jsx')) },
+  { path: '/about', ...page(() => import('../../views/companies/AboutView.jsx')) },
   { path: '/our-work', ...page(() => import('../../views/work/OurWorkView.jsx')) },
   { path: '/reviews', ...page(() => import('../../views/reviews/ReviewsView.jsx')) },
   { path: '/free-estimate', ...page(() => import('../../views/estimates/FreeEstimateView.jsx')) },
-  { path: '/contact', ...page(() => import('../../views/company/ContactView.jsx')) },
+  { path: '/contact', ...page(() => import('../../views/companies/ContactView.jsx')) },
   { path: '/privacy', ...page(() => import('../../views/legal/PrivacyView.jsx')) },
   { path: '/terms', ...page(() => import('../../views/legal/TermsView.jsx')) },
 ];

@@ -5,7 +5,7 @@ import { HeadContext } from './context/seo/HeadContext';
 import { notFound, routes } from './constants/routes/RouteConstants';
 
 export { paths } from './constants/routes/RouteConstants';
-export { company } from './constants/company/CompanyConstants';
+export { company } from './constants/companies/CompanyConstants';
 
 /** Every page chunk in hand, so nothing renders as a loading state. */
 export async function prepare() {

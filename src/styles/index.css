@@ -600,14 +600,13 @@ summary {
     animation: nav-fade var(--nav-open) var(--nav-ease) both;
   }
 
-  /* Off-screen sections skip layout until near the viewport; the browser keeps
-       their real height afterwards, so the scrollbar doesn't jump. */
-  /* A photograph's box is filled before the file decodes, so a slow one shows
-     a ground in the site's own colour rather than a hole. */
+  /* A photo's box is filled before the file decodes, so a slow one shows a colour, not a hole. */
   img[srcset] {
     background-color: var(--raised);
   }
 
+  /* Off-screen sections skip layout until near the viewport; the browser keeps their real
+     height afterwards, so the scrollbar does not jump. */
   .below-fold {
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;

@@ -1,9 +1,6 @@
 #!/bin/sh
-# Cuts each original .jpg into the site's three WebP widths; commit only the WebP.
-# Each width has a byte cap: at a fixed quality a busy canopy is 3x a clear sky.
-#
-#     sh scripts/photos.sh <directory of originals>
-#     (needs sips and cwebp; macOS ships the first)
+# Cuts each original .jpg into the site's three WebP widths, each with a byte cap; commit only
+# the WebP. Usage: sh scripts/photos.sh <originals dir> (needs sips and cwebp).
 set -e
 source=$(cd "${1:?name the directory holding the original photographs}" && pwd)
 cd "$(dirname "$0")/.."

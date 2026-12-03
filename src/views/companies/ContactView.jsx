@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { areas } from '../../constants/areas/AreaConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';

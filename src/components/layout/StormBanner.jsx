@@ -1,4 +1,4 @@
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 /** Set `company.stormMode` to true after a storm to show this bar on every page. */
 export default function StormBanner() {

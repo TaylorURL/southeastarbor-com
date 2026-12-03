@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { serviceBySlug } from '../../constants/services/ServiceConstants';
 import { areaBySlug } from '../../constants/areas/AreaConstants';
 import Plate from '../art/Plate';
