@@ -27,10 +27,10 @@ function page(load) {
 
 export const routes = [
   { path: '/', ...page(() => import('../../views/home/HomeView.jsx')) },
-  { path: '/services', ...page(() => import('../../pages/Services.jsx')) },
-  { path: '/services/:slug', ...page(() => import('../../pages/ServiceDetail.jsx')) },
-  { path: '/service-areas', ...page(() => import('../../pages/ServiceAreas.jsx')) },
-  { path: '/service-areas/:slug', ...page(() => import('../../pages/AreaDetail.jsx')) },
+  { path: '/services', ...page(() => import('../../views/services/ServicesView.jsx')) },
+  { path: '/services/:slug', ...page(() => import('../../views/services/ServiceDetailView.jsx')) },
+  { path: '/service-areas', ...page(() => import('../../views/areas/ServiceAreasView.jsx')) },
+  { path: '/service-areas/:slug', ...page(() => import('../../views/areas/AreaDetailView.jsx')) },
   { path: '/about', ...page(() => import('../../views/company/AboutView.jsx')) },
   { path: '/our-work', ...page(() => import('../../views/work/OurWorkView.jsx')) },
   { path: '/reviews', ...page(() => import('../../views/reviews/ReviewsView.jsx')) },

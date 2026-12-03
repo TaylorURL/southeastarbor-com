@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { areas } from '../constants/areas/AreaConstants';
-import { useSEO } from '../hooks/seo/useSEO';
-import { breadcrumbSchema } from '../utils/seo/StructuredDataUtility';
-import Photo from '../components/media/Photo';
-import PageHeader from '../components/sections/PageHeader';
-import EstimateCTA from '../components/sections/EstimateCTA';
+import { areas } from '../../constants/areas/AreaConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import Photo from '../../components/media/Photo';
+import PageHeader from '../../components/sections/PageHeader';
+import EstimateCTA from '../../components/sections/EstimateCTA';
 
 export default function ServiceAreas() {
   useSEO({

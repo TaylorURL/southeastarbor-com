@@ -1,13 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
-import NotFound from '../views/errors/NotFoundView';
-import { serviceBySlug, services } from '../constants/services/ServiceConstants';
-import { areas } from '../constants/areas/AreaConstants';
-import { company } from '../constants/company/CompanyConstants';
-import { useSEO } from '../hooks/seo/useSEO';
-import { breadcrumbSchema, serviceSchema } from '../utils/seo/StructuredDataUtility';
-import PhotoHero from '../components/sections/PhotoHero';
-import EstimateForm from '../components/forms/EstimateForm';
-import Plate from '../components/art/Plate';
+import NotFound from '../errors/NotFoundView';
+import { serviceBySlug, services } from '../../constants/services/ServiceConstants';
+import { areas } from '../../constants/areas/AreaConstants';
+import { company } from '../../constants/company/CompanyConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema, serviceSchema } from '../../utils/seo/StructuredDataUtility';
+import PhotoHero from '../../components/sections/PhotoHero';
+import EstimateForm from '../../components/forms/EstimateForm';
+import Plate from '../../components/art/Plate';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
