@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { company } from '../../content/company';
-import { serviceBySlug } from '../../content/services';
-import { areaBySlug } from '../../content/areas';
+import { company } from '../../constants/company/CompanyConstants';
+import { serviceBySlug } from '../../constants/services/ServiceConstants';
+import { areaBySlug } from '../../constants/areas/AreaConstants';
 import Plate from '../art/Plate';
 
 // useLayoutEffect warns when the page is rendered to a string at build time.
@@ -18,11 +18,7 @@ const area = (slug) => {
   return { to: `/service-areas/${a.slug}`, label: a.name, line: a.lede };
 };
 
-/**
- * The three top-level groups. Each opens the one panel under the bar; its
- * destinations sit in columns under a heading, each with a line saying where
- * it leads, and the last cell is the one thing that group wants to promote.
- */
+/** The three top-level groups; each group's last cell is the one thing it promotes. */
 const GROUPS = [
   {
     id: 'services',
@@ -113,11 +109,8 @@ function Wordmark() {
   );
 }
 
-/**
- * Whether anything has scrolled under the bar. The strip above it is in the
- * page's flow and scrolls away with it, so the moment the strip leaves the
- * screen is the moment the bar needs its rule and shadow.
- */
+/** True once the strip above the bar has scrolled off, which is when the bar needs
+ * its rule and shadow. */
 function useStripGone(stripRef) {
   const [gone, setGone] = useState(false);
   useEffect(() => {
@@ -231,15 +224,8 @@ export default function Header() {
       setPanelHeight(null);
       return undefined;
     }
-    // The height is read directly rather than through a ResizeObserver. An
-    // observer delivers inside the browser's own observation loop, and this
-    // box's height depends on the width it is laid out in - a panel tall
-    // enough to bring in the vertical scrollbar narrows the page and rewraps
-    // its own columns - so the box changes size again while that loop is still
-    // settling and the browser reports an observation it could not deliver.
-    // Nothing here needs to run in that loop: the panel changes height when a
-    // group opens, when the viewport changes and when the fonts arrive, and
-    // each of those is readable on its own.
+    // Height is read directly, not with a ResizeObserver: the panel's height changes the
+    // page width (scrollbar), which made the observer report a loop error.
     let frame = 0;
     let last = null;
     const write = () => {
@@ -292,9 +278,8 @@ export default function Header() {
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
-  // A mouse opens a group by resting on its trigger and moves the panel
-  // straight to the next one. Leaving the whole bar closes after a short
-  // grace, so the pointer can cross from a trigger into the panel on any path.
+  // Hovering opens a group; leaving the bar closes it after a short grace, so the
+  // pointer can cross from a trigger into the panel.
   const hoverOpen = (id) => (event) => {
     if (event.pointerType !== 'mouse') return;
     clearTimeout(closeTimer.current);

@@ -1,9 +1,5 @@
-/**
- * The marks of the profiles the business is listed on, drawn in the text colour
- * around them. Facebook, Google and Yelp come from Simple Icons and the Nextdoor
- * house from CoreUI's brand set, both CC0; the BBB torch is the bureau's own
- * mark. Each keeps its own proportions, so a tall mark is fitted, not cropped.
- */
+/** Facebook, Google and Yelp marks come from Simple Icons, Nextdoor from CoreUI (both
+ * CC0); the BBB torch is the bureau's own mark. */
 const MARKS = {
   Google: {
     viewBox: '0 0 24 24',

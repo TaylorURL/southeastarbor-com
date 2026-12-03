@@ -1,8 +1,5 @@
-// Writes every route into its own document after the build, so a crawler, a
-// link preview and a reader on a slow phone are all served the page itself
-// rather than an empty shell waiting on the bundle.
-//
-//     node scripts/prerender.js      (npm run build runs it)
+// Writes every route to its own HTML file, so crawlers, link previews and slow
+// phones get the page itself, not an empty shell. npm run build runs it.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const DIST = 'dist';
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
-const entry = pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href;
+const entry = pathToFileURL(join(process.cwd(), 'dist-ssr/EntryServer.js')).href;
 const { render, prepare, paths, company } = await import(entry);
 await prepare();
 
@@ -24,23 +21,12 @@ const escapeAttr = (value) =>
 // JSON inside a script element ends at the first </script, wherever it sits.
 const scriptJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
-// React writes a preload beside an image it is told to fetch early. Rendered to a
-// string there is no head to put it in, so it comes out of the body and a proper
-// one goes in the head instead.
+// Rendered to a string, React puts image preloads in the body; they are moved
+// to the head.
 const IMAGE_PRELOAD = /<link\s[^>]*rel="preload"[^>]*as="image"[^>]*\/?>/gi;
 
-/**
- * The hero photograph, preloaded with the same candidates the img offers.
- *
- * href carries the img's own src, always, as the fallback candidate beside
- * imagesrcset - exactly as the img itself carries src beside srcSet. A preload
- * written with imagesrcset alone has no URL on it at all, so an engine that
- * selects no candidate from the set preloads nothing and fires error against an
- * empty href; the hero then waits for the img to ask for it a second time. With
- * width descriptors in the set the fallback is never the one chosen, so this
- * costs no second download, and the element is valid rather than merely
- * tolerated.
- */
+/** Hero preload. href repeats the img's src as a fallback: with imagesrcset alone, an
+ * engine that picks no candidate preloads nothing and the hero loads late. */
 function heroPreload(body) {
   const tag = body.match(/<img\s[^>]*fetchPriority="high"[^>]*>/i)?.[0];
   if (!tag) return null;
@@ -68,16 +54,8 @@ function headTags(head, body) {
     .join('\n    ');
 }
 
-// Every document is whole before any script runs, so its first frame owes the
-// bundle nothing. A module script and its preloads still start downloading as
-// soon as the parser meets them, and on a phone connection that download
-// competes with the hero photograph and the two faces the headline waits on.
-// So the bundle is asked for one frame after the first paint, or 300ms in
-// where no frame is drawn, and its chunks are not preloaded ahead of it.
-//
-// A document held open across a deploy names a bundle the next deploy removed;
-// the page it holds still reads perfectly, so a failed load reloads once for
-// the current names and a flag stops a build that has moved on from looping.
+// The bundle starts one frame after first paint so it doesn't compete with the hero
+// photo and fonts. A failed load reloads once; a flag stops it looping.
 const MODULE_PRELOAD = /\s*<link rel="modulepreload"[^>]*>/g;
 const boot = (src) =>
   `<script type="module">

@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
 
-/**
- * A short ring at the point of every click, so the page answers the hand as
- * well as the control that was hit. It is drawn straight into the document
- * rather than through state, because a click should never re-render the page,
- * and it is skipped entirely for anyone who has asked for less motion.
- */
+/** Drawn straight into the document, not through state, so a click never re-renders
+ * the page. Skipped for visitors who ask for less motion. */
 export default function ClickSpark() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;

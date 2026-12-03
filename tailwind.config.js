@@ -1,8 +1,5 @@
-/**
- * The palette lives in src/index.css as custom properties. This file is the
- * Tailwind view of that same source rather than a second copy of it, so every
- * utility resolves to a token a theme can rewrite. Nothing here holds a colour.
- */
+/** Colours live in src/styles/index.css as custom properties; every utility here
+ * points at a token so a theme can rewrite it. */
 const token = (name) => `var(--${name})`;
 
 export default {
@@ -21,9 +18,8 @@ export default {
         paper: { 50: token('paper-50'), 100: token('paper-100'), 200: token('paper-200') },
         tan: { 300: token('tan-300') },
         ink: { 700: token('ink-700') },
-        // Roles rather than colours: each resolves to a different value per
-        // theme. The named colours above are the fixed palette the dark bands
-        // and the photographs sit on, which read the same in every theme.
+        // Roles resolve to a different value per theme; the named colours above are
+        // fixed, for the dark bands and the photographs.
         ground: token('ground'),
         raised: token('raised'),
         surface: token('surface'),

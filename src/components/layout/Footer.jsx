@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import SplitRail from '@taylorurl/split-rail';
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 import BrandMark from '../brand/BrandMark';
-import { THEMES, useTheme } from '../../lib/theme';
+import { THEMES, useTheme } from '../../hooks/theme/useTheme';
 
 const profiles = [
   ['BBB', company.social.bbb],
@@ -33,11 +33,7 @@ function ThemeSwitch() {
   );
 }
 
-/**
- * A quiet footer: the name and what the company does, the number, and the few
- * links a visitor comes to the bottom of a page to find. The services and the
- * towns are one tap away in the header, so they are not listed twice here.
- */
+/** Services and towns are one tap away in the header, so the footer doesn't list them. */
 export default function Footer() {
   return (
     <footer className="bg-bark-950 pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pt-14 text-moss-200 sm:pb-4">

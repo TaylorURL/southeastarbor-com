@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../sections/PageHeader';
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
 /** One layout for both legal pages: a heading per section, in reading order. */
 export default function LegalPage({ eyebrow, title, intro, updated, sections, children }) {
