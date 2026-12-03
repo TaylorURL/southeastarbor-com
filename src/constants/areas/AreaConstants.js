@@ -1,11 +1,5 @@
-/**
- * One page per town the trucks actually reach. A town with no page of its own
- * does not show up when people there search for "tree service".
- *
- * Each entry carries something true about that town's trees rather than the
- * town name swapped into one paragraph. A template that only changes the
- * placename is the thing Google treats as doorway pages.
- */
+/** One page per town served. Each entry says something true about that town's trees:
+ * a page that only swaps the town name is what Google treats as a doorway page. */
 export const areas = [
   {
     slug: 'pasadena',

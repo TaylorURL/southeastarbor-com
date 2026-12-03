@@ -2,12 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/**
- * Both faces are served from this origin. A font host is a second DNS lookup, a
- * second TLS handshake and a render-blocking stylesheet before a byte of the
- * face is asked for; these two files are 83KB together and arrive on the
- * connection the page already has open.
- */
+/* Fonts are self-hosted: a font host adds a DNS lookup, a TLS handshake and a
+ * render-blocking stylesheet. */
 @font-face {
   font-family: 'Archivo';
   font-style: normal;
@@ -24,12 +20,7 @@
   src: url('/fonts/inter-latin-variable.woff2') format('woff2');
 }
 
-/**
- * The third face is a mono, and it is doing real work rather than decoration.
- * An arborist quotes heights, depths, diameters and dollars; setting every
- * figure and every label in a mono makes the site read like something measured
- * instead of something written, and it keeps numbers in columns aligned.
- */
+/* Mono is for figures and labels: it keeps numbers aligned in columns. */
 @font-face {
   font-family: 'Plex Mono';
   font-style: normal;
@@ -73,16 +64,8 @@
   line-gap-override: 0%;
 }
 
-/**
- * Two layers, in the order a value travels. The ramp holds the raw colours: bark,
- * canopy and moss for the trade, with one safety orange -- the colour of chaps,
- * cones and rigging -- reserved for the single action that matters on a page.
- * The ramp is the fixed palette the dark bands and the photographs sit on, and
- * it reads the same in every theme.
- *
- * The roles below it are what a light surface reads: its ground, its cards, its
- * hairlines and its ink. Those are the only values a theme rewrites.
- */
+/* The ramp is the fixed palette (the same in every theme) for dark bands and photos.
+ * The roles below it are the only values a theme rewrites. */
 :root {
   --bark-950: #111a14;
   --bark-900: #16201a;
@@ -120,9 +103,7 @@
   --header-height: var(--bar-height);
   --shell-width: 1280px;
 
-  /* One motion vocabulary: a quick answer to a press or a hover, and a slide
-     for a thing that moves across the page. Both ease out, because a thing
-     that arrives fast and settles reads as a response rather than an animation. */
+  /* Both timings ease out, so motion reads as a response, not an animation. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-quick: 200ms;
   --motion-slide: 260ms;
@@ -249,9 +230,8 @@ textarea:-webkit-autofill {
   box-shadow: 0 0 0 1000px var(--surface) inset;
 }
 
-/* Everything a finger or a pointer can act on says so, answers the press at
-   once rather than after the double-tap delay, and does not select its own
-   label when tapped twice. */
+/* Pressable things show a pointer, answer a tap without the double-tap delay,
+   and don't select their label on a double tap. */
 a,
 button,
 summary,
@@ -301,11 +281,7 @@ summary {
     color: var(--rigging-200);
   }
 
-  /* Display headings. The negative tracking is the point: Archivo at 800 with
-     the letters pulled together reads as a piece of signage, which is the
-     register a company with a chipper and a bucket truck belongs in. A town
-     name longer than a phone is wide breaks rather than pushing the page
-     sideways. */
+  /* Long town names break instead of pushing the page sideways on a phone. */
   .display {
     font-family: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
     font-weight: 800;
@@ -341,9 +317,7 @@ summary {
   }
 
   /* Figures, labels and anything measured. */
-  /* Tabular figures are for columns that line up. Applied to prose -- a phone
-     number, a price with a thousands comma -- they give the punctuation a full
-     digit of width and the number reads as "$1 , 430", so they are opt-in. */
+  /* Opt-in: in prose, tabular figures widen punctuation, so $1,430 reads as $1 , 430. */
   .mono {
     font-family: 'Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: normal;
@@ -555,9 +529,8 @@ summary {
     caret-color: var(--heading);
   }
 
-  /* The status strip sits in the page's flow above one sticky bar
-     and scrolls away with the page; the bar's three groups each open the same
-     full-width panel beneath it. */
+  /* The status strip scrolls away above one sticky bar; each of the bar's groups
+       opens the same full-width panel. */
   .utility-bar {
     height: var(--strip-height);
     background: var(--bark-950);
@@ -599,9 +572,7 @@ summary {
     transform: rotate(180deg);
   }
 
-  /* The bar's own surface continued below it,
-     dropped over the page rather than pushing it down, and opaque whatever
-     sits behind it. */
+  /* Drops over the page rather than pushing it down, and stays opaque. */
   .nav-surface {
     position: absolute;
     inset: 100% 0 auto;
@@ -610,9 +581,8 @@ summary {
     box-shadow: var(--shadow-bar);
     animation: nav-open var(--nav-open) var(--nav-ease) both;
   }
-  /* Opened once, the panel then travels: moving to another group stretches
-     its ground to the new content, carries the rule and shadow down with it,
-     and crossfades what is inside. Both move by transform alone. */
+  /* Moving between groups stretches the ground and crossfades the content, by
+       transform only. */
   .nav-panel {
     position: absolute;
     inset: 100% 0 auto;
@@ -645,9 +615,8 @@ summary {
     animation: nav-fade var(--nav-open) var(--nav-ease) both;
   }
 
-  /* A section below the first screen is not laid out until it is near the
-     viewport. The browser remembers each one's real height once it has been
-     drawn, so the scrollbar does not jump on the way back up. */
+  /* Off-screen sections skip layout until near the viewport; the browser keeps
+       their real height afterwards, so the scrollbar doesn't jump. */
   /* A photograph's box is filled before the file decodes, so a slow one shows
      a ground in the site's own colour rather than a hole. */
   img[srcset] {

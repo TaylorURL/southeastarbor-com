@@ -12,14 +12,8 @@ const fields = [
   },
 ];
 
-/**
- * Four fields and a photo. The address is asked for because a tree estimate is
- * a site visit, and the photo is asked for because it is the single thing that
- * turns a site visit into a number on the phone.
- *
- * The submit goes to a local handler, not a live endpoint; point `action` at
- * the project's own function to receive real requests.
- */
+/** The form posts to a local handler, not a live endpoint; point `action` at the
+ * project's own function to receive real requests. */
 export default function EstimateForm({ compact = false }) {
   const [sent, setSent] = useState(false);
   // Which required fields the browser refused, so each is marked with more than

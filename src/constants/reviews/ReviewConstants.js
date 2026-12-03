@@ -1,20 +1,8 @@
-/**
- * Quotes carried over from the profiles that already hold them -- BBB, Yelp and
- * Nextdoor. They are here rather than in a widget because a third-party review
- * script is render-blocking, ships no text a crawler can read, and disappears
- * the day the vendor changes their embed.
- *
- * Once the Google profile is consolidated this becomes the place new reviews
- * land, and the aggregate rating in the structured data reads its count from
- * `reviewTotals` below.
- */
+/** Quotes copied from BBB, Yelp and Nextdoor, kept here instead of a widget: review
+ * scripts block rendering and give crawlers no text. */
 export const reviewTotals = {
   rating: 5,
-  /**
-   * The total across every platform runs into the thousands, with no exact
-   * figure yet, so the structured data carries no aggregateRating until one
-   * exists.
-   */
+  /** No exact total across platforms yet, so the structured data has no aggregateRating. */
   count: null,
   label: 'Thousands of reviews',
   sources: 'every platform we are listed on',

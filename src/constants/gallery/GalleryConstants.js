@@ -1,12 +1,5 @@
-/**
- * The work gallery. Every entry is a photograph of tree work being done rather
- * than a graphic, because for a trade service the photographs are the argument:
- * a homeowner deciding who to let into the yard with a chainsaw is looking for
- * evidence that the crew has done this before.
- *
- * These are placeholders from a stock library, licensed for commercial use and
- * marked as such below. Replace them with the business's own job photographs.
- */
+/** Stock placeholders, licensed for commercial use and marked below. Replace them
+ * with the business's own job photos. */
 export const gallery = [
   {
     src: '/photos/hero-topping.jpg',

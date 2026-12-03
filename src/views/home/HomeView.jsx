@@ -26,13 +26,8 @@ const featured = services.filter((s) => ['tree-removal', 'storm-and-emergency'].
 const rest = services.filter((s) => !['tree-removal', 'storm-and-emergency'].includes(s.slug));
 
 export default function Home() {
-  // The footage behind "how the day goes" is decoration, and it is heavier than
-  // every photograph on this page put together. Left to load with them it takes
-  // the larger share of one connection and the photographs queue behind it,
-  // which is how a visitor ends up looking at empty frames on a page whose files
-  // are all present. A poster is fetched the moment the element exists, however
-  // far down the page it sits, so the poster waits with the footage: the section
-  // is dark bark until the page is otherwise done, and both arrive afterwards.
+  // The video and its poster wait until the page is otherwise loaded: the video
+  // outweighs every photo here, and loading it early leaves photo frames empty.
   const [playFootage, setPlayFootage] = useState(false);
   useEffect(() => {
     if (document.readyState === 'complete') {

@@ -3,21 +3,12 @@ import { services } from '../services/ServiceConstants.js';
 import { areas } from '../areas/AreaConstants.js';
 import { retrying } from '../../services/routes/RouteRecoveryService.js';
 
-/**
- * Each page is its own chunk, so a visitor landing on a town page does not
- * download the home page's video section first. A chunk that is already in
- * hand renders directly rather than through `lazy`: the browser loads the
- * landing route's chunk before hydrating, and the build loads every chunk
- * before prerendering, so neither ever renders a suspended fallback over
- * markup that is already on the screen.
- */
+/** Each page is its own chunk. A chunk already loaded renders directly, not through
+ * `lazy`, so no loading fallback ever replaces markup already on screen. */
 function page(load) {
   let loaded = null;
-  // One failed chunk request is not an answer: a page torn down mid-load
-  // abandons every request it has open at once, and a release rotating the
-  // hashed names can leave a document asking for a file that has gone. So the
-  // request is made again before the failure travels, on the first load and on
-  // every route change after it.
+  // Retry a failed chunk request before failing: a teardown drops open requests,
+  // and a release can remove the hashed file a document asks for.
   const preload = () =>
     loaded ? Promise.resolve(loaded) : retrying(load).then((module) => (loaded = module.default));
   const Lazy = lazy(() => preload().then((Component) => ({ default: Component })));

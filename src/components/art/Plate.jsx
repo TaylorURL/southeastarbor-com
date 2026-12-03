@@ -1,8 +1,5 @@
-/**
- * One of the drawn plates under public/art. A plate paints nothing behind its
- * drawing, and its inks are mid and pale tones that read on the light and the
- * dark grounds alike, so it sits straight on whatever surface holds it.
- */
+/** Plate inks are mid and pale tones with no background, so a plate reads on light
+ * and dark grounds alike. */
 export default function Plate({ name, className = '' }) {
   return (
     <img

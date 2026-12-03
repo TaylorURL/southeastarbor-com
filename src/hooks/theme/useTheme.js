@@ -1,13 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-/**
- * Three themes, one attribute. `data-theme` on the document element selects the
- * token block in index.css; with nothing set the stylesheet follows the
- * visitor's system, so "no choice made" is a real state rather than a silent
- * default to light. A script in index.html applies a stored choice before the
- * first paint, which is why this reads the attribute rather than setting it on
- * mount.
- */
+/** `data-theme` on <html> picks a token block in index.css; unset follows the system.
+ * index.html applies a stored choice before first paint, so this reads it, not sets it. */
 export const THEME_KEY = 'theme';
 export const THEMES = ['light', 'dark', 'gray'];
 

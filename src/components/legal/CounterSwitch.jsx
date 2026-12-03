@@ -10,11 +10,8 @@ function read() {
   }
 }
 
-/**
- * Turns the visit counter off in this browser. The loader in index.html reads
- * the same key before it fetches the counter, so the next page is not counted.
- * Until the browser has been read the switch shows nothing it cannot back up.
- */
+/** The loader in index.html reads this same key before fetching the counter. Shows
+ * nothing until storage has been read, so it never claims a state it can't back up. */
 export default function CounterSwitch() {
   const [off, setOff] = useState(null);
   useEffect(() => setOff(read()), []);

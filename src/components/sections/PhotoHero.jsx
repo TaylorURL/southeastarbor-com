@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom';
 import Photo from '../media/Photo';
 
-/**
- * A photograph carries the page rather than sitting beside it. The scrim is two
- * gradients rather than one flat tint: a vertical one so the header clears the
- * sky, and a horizontal one so the copy column stays legible without dimming
- * the half of the frame the photograph is actually doing its work in.
- */
+/** Two scrim gradients: vertical so the header clears the sky, horizontal so the copy
+ * stays legible without dimming the side of the photo that matters. */
 export default function PhotoHero({
   image,
   alt,
@@ -32,8 +28,6 @@ export default function PhotoHero({
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: focus }}
       />
-      {/* The scrim clears the copy column and then gets out of the way fast, so
-          the half of the frame the photograph is working in stays a photograph. */}
       <div className="scrim-hero-across absolute inset-0" />
       <div className="scrim-hero-down absolute inset-0" />
 

@@ -12,10 +12,7 @@ function Stars({ count = 5 }) {
   );
 }
 
-/**
- * One published review, the same card wherever reviews are shown. `short` shows
- * the cut a review carries for a page that quotes it in passing.
- */
+/** `short` shows a review's cut-down quote, for pages that quote it in passing. */
 export default function ReviewCard({ review, short = false }) {
   return (
     <figure className="card flex flex-col gap-5 p-7">

@@ -2,20 +2,8 @@ import { useContext, useEffect } from 'react';
 import { HeadContext } from '../../context/seo/HeadContext.js';
 import { company } from '../../constants/company/CompanyConstants.js';
 
-/**
- * Every tag a crawler or a link preview reads is declared by the page it
- * describes: title, description, canonical, robots, Open Graph, the share
- * card and JSON-LD. A page that sets three of them is the failure that is hard
- * to notice, so all of them come from one `useSEO` call per page.
- *
- * The build renders each page once and writes what that call declared into
- * the document's head, so the tags are in the HTML before any script runs. In
- * the browser the same call keeps them current as a visitor moves between
- * pages without a reload.
- *
- * A route's title is used as declared, with no brand appended. A search result
- * line is cut around sixty characters, so none of them go to the brand.
- */
+/** One call per page declares every head tag crawlers read; the build writes them into
+ * the HTML. Titles get no brand suffix: search results cut them at about 60 characters. */
 const SEO_MARK = 'data-seo';
 const DEFAULT_IMAGE = '/og.jpg';
 

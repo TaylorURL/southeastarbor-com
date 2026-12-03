@@ -1,13 +1,8 @@
 import { Link } from 'react-router-dom';
 import { company } from '../../constants/company/CompanyConstants';
 
-/**
- * On a phone the two things a visitor wants are the number and a form, so this
- * bar keeps both in reach on every page. It is
- * phone-only and sits above the safe-area inset so it clears the home
- * indicator; the footer carries matching bottom padding so it never covers the
- * footer's last line.
- */
+/** Phone-only bar above the safe-area inset; the footer has matching bottom padding
+ * so the bar never covers its last line. */
 export default function CallRail() {
   return (
     <div

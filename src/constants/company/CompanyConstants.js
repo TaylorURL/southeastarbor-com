@@ -1,13 +1,5 @@
-/**
- * Every business fact the site states lives here, so a detail that changes -- a
- * phone number, an hour, a town -- is one edit rather than a search across
- * pages. An empty value is how a fact that is not established yet is held;
- * never put a plausible value in a field to fill it, because it will be
- * published as fact.
- *
- * The hours below are the ones on the Google Business Profile and on Yelp. Keep them
- * matching those listings: they are what a caller sees first.
- */
+/** Leave a fact empty until it is confirmed: whatever is here is published as fact.
+ * Hours must match the Google Business Profile and Yelp listings. */
 const buildEnv = (typeof import.meta === 'object' && import.meta.env) || {};
 const siteUrl = buildEnv.VITE_SITE_URL || 'https://southeastarbor.com';
 
@@ -37,11 +29,7 @@ export const company = {
   openingHours: ['Mo-Sa 08:00-18:00'],
   afterHoursNote: 'Storm and emergency calls are answered after hours.',
 
-  /**
-   * Flip to true in the days after a named storm. It puts the emergency bar
-   * above every page and nothing else changes, so turning it off again is one
-   * edit rather than an archaeology exercise in December.
-   */
+  /** True after a named storm: shows the emergency bar above every page. */
   stormMode: false,
 
   foundedYear: 1991,

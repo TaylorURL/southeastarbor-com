@@ -1,7 +1,4 @@
-/**
- * One entry per service, and one page per entry. A service with no page of its
- * own gives Google nothing to rank for it.
- */
+/** One page per service: a service with no page gives Google nothing to rank. */
 export const services = [
   {
     slug: 'tree-removal',

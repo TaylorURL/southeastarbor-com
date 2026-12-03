@@ -1,10 +1,5 @@
-/**
- * The two legal pages read from here, so the pages stay layout and the wording
- * stays in one place. Every claim describes something the site actually does:
- * the estimate form, the visit counter and the error reporter in index.html,
- * and the host. A claim the code stops making is a false statement on a live
- * legal page, so the two move together.
- */
+/** Every claim here describes something the site does (estimate form, visit counter,
+ * error reporter, host). Change it when the code stops doing one of them. */
 export const PRIVACY_UPDATED = 'September 2026';
 
 export const PRIVACY_SECTIONS = [
