@@ -113,8 +113,7 @@
   --nav-open: var(--motion-slide);
   --nav-ease: var(--ease-out);
 
-  /* The contour rule and the one shadow. */
-  --contour-line: rgba(47, 102, 65, 0.055);
+  /* The one shadow. */
   --shadow-bar: 0 6px 18px -12px rgba(17, 26, 20, 0.35);
   --radius: 4px;
 
@@ -330,16 +329,6 @@ summary {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--body);
-  }
-
-  /* A faint contour pattern, the way a survey drawing is ruled. It sits under
-     one section only; spread across the page it would be wallpaper. */
-  .contours {
-    background-image: repeating-radial-gradient(
-      circle at 18% 118%,
-      transparent 0 46px,
-      var(--contour-line) 46px 47px
-    );
   }
 
   /* Scrims over photographs, all mixed from the darkest bark so a photograph
