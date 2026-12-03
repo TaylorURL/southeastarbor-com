@@ -323,10 +323,6 @@ summary {
     font-variant-numeric: normal;
   }
 
-  .tnum {
-    font-variant-numeric: tabular-nums;
-  }
-
   .label {
     font-family: 'Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.7rem;
