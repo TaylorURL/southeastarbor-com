@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
-import { HeadContext } from './hooks/seo/useSEO';
+import { HeadContext } from './context/seo/HeadContext';
 import { notFound, routes } from './constants/routes/RouteConstants';
 
 export { paths } from './constants/routes/RouteConstants';

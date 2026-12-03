@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect } from 'react';
+import { useContext, useEffect } from 'react';
+import { HeadContext } from '../../context/seo/HeadContext.js';
 import { company } from '../../constants/company/CompanyConstants.js';
 
 /**
@@ -18,9 +19,6 @@ import { company } from '../../constants/company/CompanyConstants.js';
  */
 const SEO_MARK = 'data-seo';
 const DEFAULT_IMAGE = '/og.jpg';
-
-/** Filled by the build while it renders a page; absent in the browser. */
-export const HeadContext = createContext(null);
 
 export function headFor({
   title,
