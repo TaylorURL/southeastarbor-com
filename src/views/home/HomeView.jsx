@@ -84,7 +84,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- services ---- */}
       <section className="py-16 md:py-24">
         <div className="shell">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
@@ -155,7 +154,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- how the day goes ---- */}
       <section className="below-fold relative isolate overflow-hidden bg-bark-950">
         <video
           className="absolute inset-0 h-full w-full object-cover opacity-40"
@@ -199,7 +197,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- the work ---- */}
       <section className="below-fold py-16 md:py-24">
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -235,7 +232,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- where we work ---- */}
       <section className="below-fold border-y border-line bg-raised py-16 md:py-24">
         <div className="shell">
           <div className="flex max-w-2xl flex-col gap-5">
@@ -275,7 +271,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- reviews ---- */}
       <section className="below-fold py-16 md:py-24">
         <div className="shell flex flex-col gap-10">
           <div className="flex flex-col gap-5">
@@ -297,7 +292,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- estimate ---- */}
       <section className="below-fold relative isolate overflow-hidden bg-canopy-800">
         <Photo
           src="/photos/rigging.jpg"

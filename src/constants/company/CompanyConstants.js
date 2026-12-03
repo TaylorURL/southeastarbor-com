@@ -5,10 +5,8 @@
  * never put a plausible value in a field to fill it, because it will be
  * published as fact.
  *
- * The hours below are the ones on the Google Business Profile and on Yelp. The
- * old Hibu site said Monday to Friday 8-5 and closed weekends, which
- * contradicted both; one set of hours has to win, and the listings are what a
- * caller sees first.
+ * The hours below are the ones on the Google Business Profile and on Yelp. Keep them
+ * matching those listings: they are what a caller sees first.
  */
 const buildEnv = (typeof import.meta === 'object' && import.meta.env) || {};
 const siteUrl = buildEnv.VITE_SITE_URL || 'https://southeastarbor.com';

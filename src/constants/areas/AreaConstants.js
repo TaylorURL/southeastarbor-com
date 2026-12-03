@@ -1,7 +1,6 @@
 /**
- * One page per town the trucks actually reach. The old site named five towns in
- * a single sentence on the contact page and had no page for any of them, which
- * is the whole reason it did not appear for "tree service" in any of them.
+ * One page per town the trucks actually reach. A town with no page of its own
+ * does not show up when people there search for "tree service".
  *
  * Each entry carries something true about that town's trees rather than the
  * town name swapped into one paragraph. A template that only changes the

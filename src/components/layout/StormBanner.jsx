@@ -4,8 +4,7 @@ import { company } from '../../constants/company/CompanyConstants';
  * Gulf Coast hurricane season runs June to November, and the week after a storm
  * is the week this business does a year of emergency work. Flipping
  * `company.stormMode` to true puts this bar above everything, on every page, and
- * flipping it back removes it -- one boolean rather than an edit to a template
- * somebody has to remember to undo in December.
+ * flipping it back removes it.
  */
 export default function StormBanner() {
   if (!company.stormMode) return null;

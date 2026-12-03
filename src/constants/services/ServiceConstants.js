@@ -1,8 +1,6 @@
 /**
- * One entry per service, and one page per entry. The old site sold eight
- * services across two pages called "residential" and "commercial", which gave
- * Google nothing to rank for any of them -- including stump grinding, which the
- * homepage advertised and which returned no listing at all in the local pack.
+ * One entry per service, and one page per entry. A service with no page of its
+ * own gives Google nothing to rank for it.
  */
 export const services = [
   {

@@ -5,8 +5,8 @@ import { areas } from '../../constants/areas/AreaConstants.js';
 /**
  * Structured data is how a service business shows up as a business rather than
  * as a page: the panel with the phone number, the hours and the service area.
- * The previous site emitted a bare `WebSite` block with a name and a URL, which
- * told Google nothing about where the company is or what it does.
+ * A bare `WebSite` block with only a name and a URL tells Google nothing about
+ * where the company is or what it does.
  *
  * Google drops a block referencing a field it cannot verify, so an optional
  * field whose source in `company` is blank is omitted rather than emitted empty.

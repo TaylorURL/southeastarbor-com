@@ -13,8 +13,7 @@ export const reviewTotals = {
   /**
    * The total across every platform runs into the thousands, with no exact
    * figure yet, so the structured data carries no aggregateRating until one
-   * exists. The public profiles alone held 68 BBB, 29 Yelp and 3 Google on
-   * 21 Sep 2026.
+   * exists.
    */
   count: null,
   label: 'Thousands of reviews',

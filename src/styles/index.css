@@ -83,9 +83,6 @@
  * The roles below it are what a light surface reads: its ground, its cards, its
  * hairlines and its ink. Those are the only values a theme rewrites.
  */
-/* nav: n12-banner-retract */
-/* panel: mm3-grouped-columns */
-/* footer: ft1-mast-headed */
 :root {
   --bark-950: #111a14;
   --bark-900: #16201a;
@@ -558,8 +555,7 @@ summary {
     caret-color: var(--heading);
   }
 
-  /* nav: n12-banner-retract · banner content: status · dismiss: none · retract:
-     scroll-away. The status strip sits in the page's flow above one sticky bar
+  /* The status strip sits in the page's flow above one sticky bar
      and scrolls away with the page; the bar's three groups each open the same
      full-width panel beneath it. */
   .utility-bar {
@@ -603,7 +599,7 @@ summary {
     transform: rotate(180deg);
   }
 
-  /* Panel: mm3-grouped-columns. The bar's own surface continued below it,
+  /* The bar's own surface continued below it,
      dropped over the page rather than pushing it down, and opaque whatever
      sits behind it. */
   .nav-surface {

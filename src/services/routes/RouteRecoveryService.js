@@ -6,12 +6,9 @@
  * refused by a crawler that has spent its budget for the page. None of those is
  * a fault in the page, and all of them arrive as one rejected import.
  *
- * What that rejection used to do was nothing, which was the worst of the
- * options: the promise that loads the landing route's chunk had no rejection
- * handler, so the page kept the prerendered markup it was served and never
- * hydrated. The menu, the forms and the router were dead on a page that looked
- * entirely normal, and the only notice of it was an unhandled rejection in the
- * console.
+ * Left unhandled, that rejection leaves the page showing its prerendered markup
+ * but never hydrated: the menu, the forms and the router are dead on a page
+ * that looks normal.
  *
  * So, in order: ask again, because a request dropped on its own usually answers
  * on the attempt after it; then reload once, because a document holding stale

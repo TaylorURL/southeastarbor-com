@@ -5,8 +5,7 @@
  * evidence that the crew has done this before.
  *
  * These are placeholders from a stock library, licensed for commercial use and
- * marked as such below. They come out the day Terry's own job photographs go in
- * -- he already has forty on Yelp, and those are the ones that should be here.
+ * marked as such below. Replace them with the business's own job photographs.
  */
 export const gallery = [
   {

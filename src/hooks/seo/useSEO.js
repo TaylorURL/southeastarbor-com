@@ -13,9 +13,8 @@ import { company } from '../../constants/company/CompanyConstants.js';
  * the browser the same call keeps them current as a visitor moves between
  * pages without a reload.
  *
- * A route's title is used as declared, with no brand appended. A result line is
- * cut around sixty characters, and the old site spent its first eleven on
- * "Call 7134721488", which is not a thing anybody searches for.
+ * A route's title is used as declared, with no brand appended. A search result
+ * line is cut around sixty characters, so none of them go to the brand.
  */
 const SEO_MARK = 'data-seo';
 const DEFAULT_IMAGE = '/og.jpg';

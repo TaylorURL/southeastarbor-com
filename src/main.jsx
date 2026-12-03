@@ -21,8 +21,8 @@ routeFor(location.pathname)
   .preload()
   .then(
     () => (root.hasChildNodes() ? hydrateRoot(root, app) : createRoot(root).render(app)),
-    // Without this the page kept its prerendered markup and silently never
-    // hydrated, so nothing on it worked. See src/services/routes/RouteRecoveryService.js.
+    // Without this the page keeps its prerendered markup and silently never
+    // hydrates, so nothing on it worked. See src/services/routes/RouteRecoveryService.js.
     (error) =>
       recoverFromChunkFailure(error, {
         storage: window.sessionStorage,
