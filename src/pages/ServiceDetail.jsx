@@ -1,10 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
-import NotFound from './NotFound';
-import { serviceBySlug, services } from '../content/services';
-import { areas } from '../content/areas';
-import { company } from '../content/company';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema, serviceSchema } from '../lib/structured-data';
+import NotFound from '../views/errors/NotFoundView';
+import { serviceBySlug, services } from '../constants/services/ServiceConstants';
+import { areas } from '../constants/areas/AreaConstants';
+import { company } from '../constants/company/CompanyConstants';
+import { useSEO } from '../hooks/seo/useSEO';
+import { breadcrumbSchema, serviceSchema } from '../utils/seo/StructuredDataUtility';
 import PhotoHero from '../components/sections/PhotoHero';
 import EstimateForm from '../components/forms/EstimateForm';
 import Plate from '../components/art/Plate';
@@ -13,7 +13,7 @@ export default function ServiceDetail() {
   const { slug } = useParams();
   const service = serviceBySlug(slug);
 
-  useSeo(
+  useSEO(
     service && {
       title: `${service.name} in Pasadena, TX | Southeast Arbor Care`,
       description: service.short,

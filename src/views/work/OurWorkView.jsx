@@ -1,12 +1,12 @@
-import { gallery, photoCredit } from '../content/gallery';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema } from '../lib/structured-data';
-import Photo from '../components/Photo';
-import PhotoHero from '../components/sections/PhotoHero';
-import EstimateCta from '../components/sections/EstimateCta';
+import { gallery, photoCredit } from '../../constants/gallery/GalleryConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import Photo from '../../components/media/Photo';
+import PhotoHero from '../../components/sections/PhotoHero';
+import EstimateCTA from '../../components/sections/EstimateCTA';
 
 export default function OurWork() {
-  useSeo({
+  useSEO({
     title: 'Our Work: Tree Removal and Trimming | Southeast Arbor Care',
     description:
       'Photographs of the work: sectional takedowns, rigging over structures, storm response, stump grinding and clearance pruning across southeast Harris County.',
@@ -62,7 +62,7 @@ export default function OurWork() {
         <p className="shell mt-10 text-[0.8rem] italic text-body">{photoCredit}</p>
       </section>
 
-      <EstimateCta />
+      <EstimateCTA />
     </>
   );
 }

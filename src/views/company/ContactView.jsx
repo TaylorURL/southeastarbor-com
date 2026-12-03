@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { company } from '../content/company';
-import { areas } from '../content/areas';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema, treeServiceSchema } from '../lib/structured-data';
-import PageHeader from '../components/sections/PageHeader';
-import BrandMark from '../components/brand/BrandMark';
+import { company } from '../../constants/company/CompanyConstants';
+import { areas } from '../../constants/areas/AreaConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
+import PageHeader from '../../components/sections/PageHeader';
+import BrandMark from '../../components/brand/BrandMark';
 
 const profiles = [
   ['Facebook', company.social.facebook],
@@ -14,7 +14,7 @@ const profiles = [
 ].filter(([, href]) => href);
 
 export default function Contact() {
-  useSeo({
+  useSEO({
     title: 'Contact Southeast Arbor Care | Pasadena, TX',
     description: `Call Southeast Arbor Care at ${company.phone}, Monday to Saturday 8 to 6. The shop is at ${company.address.street} in Pasadena, Texas. ${company.afterHoursNote}`,
     path: '/contact',

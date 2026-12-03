@@ -1,11 +1,11 @@
-import { company, yearsInBusiness } from '../content/company';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema } from '../lib/structured-data';
-import PageHeader from '../components/sections/PageHeader';
-import EstimateCta from '../components/sections/EstimateCta';
+import { company, yearsInBusiness } from '../../constants/company/CompanyConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import PageHeader from '../../components/sections/PageHeader';
+import EstimateCTA from '../../components/sections/EstimateCTA';
 
 export default function About() {
-  useSeo({
+  useSEO({
     title: `About Southeast Arbor Care | Pasadena, TX Since ${company.foundedYear}`,
     description: `${company.owner} has run Southeast Arbor Care out of Pasadena for ${yearsInBusiness} years. Fully insured, BBB accredited, and paid only when the work is finished.`,
     path: '/about',
@@ -115,7 +115,7 @@ export default function About() {
         </div>
       </section>
 
-      <EstimateCta />
+      <EstimateCTA />
     </>
   );
 }

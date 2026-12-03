@@ -1,4 +1,4 @@
-import { photoSet } from '../lib/photos';
+import { photoSet } from '../../utils/photos/PhotoUtility';
 
 /** A photograph from the site's own set, at the width its slot needs. */
 export default function Photo({ src, sizes = '100vw', priority = false, alt = '', ...rest }) {

@@ -2,9 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
-import { routeFor } from './routes';
-import { recoverFromChunkFailure } from './lib/route-recovery.js';
-import './index.css';
+import { routeFor } from './constants/routes/RouteConstants';
+import { recoverFromChunkFailure } from './services/routes/RouteRecoveryService.js';
+import './styles/index.css';
 
 const root = document.getElementById('root');
 const app = (
@@ -22,7 +22,7 @@ routeFor(location.pathname)
   .then(
     () => (root.hasChildNodes() ? hydrateRoot(root, app) : createRoot(root).render(app)),
     // Without this the page kept its prerendered markup and silently never
-    // hydrated, so nothing on it worked. See src/lib/route-recovery.js.
+    // hydrated, so nothing on it worked. See src/services/routes/RouteRecoveryService.js.
     (error) =>
       recoverFromChunkFailure(error, {
         storage: window.sessionStorage,

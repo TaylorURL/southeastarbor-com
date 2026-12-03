@@ -1,4 +1,4 @@
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
 /**
  * Gulf Coast hurricane season runs June to November, and the week after a storm

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { useSeo } from '../lib/seo';
-import PageHeader from '../components/sections/PageHeader';
+import { useSEO } from '../../hooks/seo/useSEO';
+import PageHeader from '../../components/sections/PageHeader';
 
 export default function NotFound() {
-  useSeo({
+  useSEO({
     title: 'Page not found | Southeast Arbor Care',
     description: 'That page does not exist. The services and service areas are linked below.',
     path: '/404',

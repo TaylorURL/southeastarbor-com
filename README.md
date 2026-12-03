@@ -8,7 +8,7 @@ Website for a family-owned tree service in Pasadena, Texas.
 
 Services, the towns it works in, reviews, a gallery and an estimate form. Each page is a finished HTML document before any JavaScript runs, then React hydrates it.
 
-Everything on the site comes from plain modules in `src/content/`. A new town is one more entry in a list, and the JSON-LD is built from the same modules, so the structured data can't drift from the page. If a storm rolls through, set `stormMode` in `src/content/company.js` and every page gets a banner with the phone number.
+Everything on the site comes from plain modules in `src/constants/`. A new town is one more entry in a list, and the JSON-LD is built from the same modules, so the structured data can't drift from the page. If a storm rolls through, set `stormMode` in `src/constants/company/CompanyConstants.js` and every page gets a banner with the phone number.
 
 The estimate form validates in the browser but isn't wired to an endpoint yet.
 
@@ -18,8 +18,8 @@ The estimate form validates in the browser but isn't wired to an endpoint yet.
 
 Three things worth knowing if you touch it:
 
-- `src/routes.js` wraps each page so it only goes through `React.lazy` until its chunk has loaded. After that it renders straight through, which stops hydration from flashing a fallback over markup that's already on screen.
-- A chunk request that fails is made twice more, 300 ms apart (`src/lib/route-recovery.js`). If it still won't load the tab reloads once, which fetches the current document and with it chunk names that exist. Past that it only reports, and the prerendered markup is left alone so the page still reads.
+- `src/constants/routes/RouteConstants.js` wraps each page so it only goes through `React.lazy` until its chunk has loaded. After that it renders straight through, which stops hydration from flashing a fallback over markup that's already on screen.
+- A chunk request that fails is made twice more, 300 ms apart (`src/services/routes/RouteRecoveryService.js`). If it still won't load the tab reloads once, which fetches the current document and with it chunk names that exist. Past that it only reports, and the prerendered markup is left alone so the page still reads.
 - The target is `es2019` on purpose. A browser one version short of optional chaining rejects the whole module and the page never hydrates. Compiling it down costs a few hundred bytes.
 
 Photos go through `scripts/photos.sh`, which cuts 640, 1080 and 1600 px WebP, each held under a byte cap rather than a fixed quality. Only the WebP files are committed.

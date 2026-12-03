@@ -1,12 +1,12 @@
-import { company } from '../content/company';
-import { areas } from '../content/areas';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema, treeServiceSchema } from '../lib/structured-data';
-import PageHeader from '../components/sections/PageHeader';
-import EstimateForm from '../components/forms/EstimateForm';
+import { company } from '../../constants/company/CompanyConstants';
+import { areas } from '../../constants/areas/AreaConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
+import PageHeader from '../../components/sections/PageHeader';
+import EstimateForm from '../../components/forms/EstimateForm';
 
 export default function FreeEstimate() {
-  useSeo({
+  useSEO({
     title: 'Free Tree Estimate in Pasadena, TX | Southeast Arbor Care',
     description:
       'Send a photo and an address and get a real number back the same day. Free estimates, no obligation, and nothing charged until the work is finished.',

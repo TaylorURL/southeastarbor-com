@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { company } from '../../content/company';
-import { serviceBySlug } from '../../content/services';
-import { areaBySlug } from '../../content/areas';
+import { company } from '../../constants/company/CompanyConstants';
+import { serviceBySlug } from '../../constants/services/ServiceConstants';
+import { areaBySlug } from '../../constants/areas/AreaConstants';
 import Plate from '../art/Plate';
 
 // useLayoutEffect warns when the page is rendered to a string at build time.

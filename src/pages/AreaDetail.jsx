@@ -1,10 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
-import NotFound from './NotFound';
-import { areaBySlug, areas } from '../content/areas';
-import { services } from '../content/services';
-import { company } from '../content/company';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema, treeServiceSchema } from '../lib/structured-data';
+import NotFound from '../views/errors/NotFoundView';
+import { areaBySlug, areas } from '../constants/areas/AreaConstants';
+import { services } from '../constants/services/ServiceConstants';
+import { company } from '../constants/company/CompanyConstants';
+import { useSEO } from '../hooks/seo/useSEO';
+import { breadcrumbSchema, treeServiceSchema } from '../utils/seo/StructuredDataUtility';
 import PhotoHero from '../components/sections/PhotoHero';
 import EstimateForm from '../components/forms/EstimateForm';
 
@@ -12,7 +12,7 @@ export default function AreaDetail() {
   const { slug } = useParams();
   const area = areaBySlug(slug);
 
-  useSeo(
+  useSEO(
     area && {
       title: `${area.name}, TX Tree Service | Southeast Arbor Care`,
       description: `Tree removal, trimming, stump grinding and storm cleanup in ${area.name}, Texas. ${area.lede}`,

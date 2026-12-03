@@ -1,7 +1,7 @@
 import { createElement, lazy } from 'react';
-import { services } from './content/services.js';
-import { areas } from './content/areas.js';
-import { retrying } from './lib/route-recovery.js';
+import { services } from '../services/ServiceConstants.js';
+import { areas } from '../areas/AreaConstants.js';
+import { retrying } from '../../services/routes/RouteRecoveryService.js';
 
 /**
  * Each page is its own chunk, so a visitor landing on a town page does not
@@ -26,21 +26,21 @@ function page(load) {
 }
 
 export const routes = [
-  { path: '/', ...page(() => import('./pages/Home.jsx')) },
-  { path: '/services', ...page(() => import('./pages/Services.jsx')) },
-  { path: '/services/:slug', ...page(() => import('./pages/ServiceDetail.jsx')) },
-  { path: '/service-areas', ...page(() => import('./pages/ServiceAreas.jsx')) },
-  { path: '/service-areas/:slug', ...page(() => import('./pages/AreaDetail.jsx')) },
-  { path: '/about', ...page(() => import('./pages/About.jsx')) },
-  { path: '/our-work', ...page(() => import('./pages/OurWork.jsx')) },
-  { path: '/reviews', ...page(() => import('./pages/Reviews.jsx')) },
-  { path: '/free-estimate', ...page(() => import('./pages/FreeEstimate.jsx')) },
-  { path: '/contact', ...page(() => import('./pages/Contact.jsx')) },
-  { path: '/privacy', ...page(() => import('./pages/Privacy.jsx')) },
-  { path: '/terms', ...page(() => import('./pages/Terms.jsx')) },
+  { path: '/', ...page(() => import('../../views/home/HomeView.jsx')) },
+  { path: '/services', ...page(() => import('../../pages/Services.jsx')) },
+  { path: '/services/:slug', ...page(() => import('../../pages/ServiceDetail.jsx')) },
+  { path: '/service-areas', ...page(() => import('../../pages/ServiceAreas.jsx')) },
+  { path: '/service-areas/:slug', ...page(() => import('../../pages/AreaDetail.jsx')) },
+  { path: '/about', ...page(() => import('../../views/company/AboutView.jsx')) },
+  { path: '/our-work', ...page(() => import('../../views/work/OurWorkView.jsx')) },
+  { path: '/reviews', ...page(() => import('../../views/reviews/ReviewsView.jsx')) },
+  { path: '/free-estimate', ...page(() => import('../../views/estimates/FreeEstimateView.jsx')) },
+  { path: '/contact', ...page(() => import('../../views/company/ContactView.jsx')) },
+  { path: '/privacy', ...page(() => import('../../views/legal/PrivacyView.jsx')) },
+  { path: '/terms', ...page(() => import('../../views/legal/TermsView.jsx')) },
 ];
 
-export const notFound = page(() => import('./pages/NotFound.jsx'));
+export const notFound = page(() => import('../../views/errors/NotFoundView.jsx'));
 
 /** Every address the site answers, with the slugs filled in, for the build. */
 export const paths = routes.flatMap((route) => {

@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import { services } from '../content/services';
-import { areas } from '../content/areas';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema } from '../lib/structured-data';
-import Photo from '../components/Photo';
+import { services } from '../constants/services/ServiceConstants';
+import { areas } from '../constants/areas/AreaConstants';
+import { useSEO } from '../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../utils/seo/StructuredDataUtility';
+import Photo from '../components/media/Photo';
 import PageHeader from '../components/sections/PageHeader';
-import EstimateCta from '../components/sections/EstimateCta';
+import EstimateCTA from '../components/sections/EstimateCTA';
 
 export default function Services() {
-  useSeo({
+  useSEO({
     title: 'Tree Services in Pasadena, TX | Southeast Arbor Care',
     description:
       'Six tree services across Pasadena and southeast Harris County: removal, trimming and pruning, stump grinding, storm response, lot clearing and tree health.',
@@ -70,7 +70,7 @@ export default function Services() {
           </p>
         </div>
       </section>
-      <EstimateCta />
+      <EstimateCTA />
     </>
   );
 }

@@ -1,6 +1,6 @@
-import { company, hasAddress } from '../content/company.js';
-import { reviewTotals } from '../content/reviews.js';
-import { areas } from '../content/areas.js';
+import { company, hasAddress } from '../../constants/company/CompanyConstants.js';
+import { reviewTotals } from '../../constants/reviews/ReviewConstants.js';
+import { areas } from '../../constants/areas/AreaConstants.js';
 
 /**
  * Structured data is how a service business shows up as a business rather than

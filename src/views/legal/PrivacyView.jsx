@@ -1,11 +1,11 @@
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema } from '../lib/structured-data';
-import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from '../content/legal';
-import LegalPage from '../components/legal/LegalPage';
-import CounterSwitch from '../components/legal/CounterSwitch';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from '../../constants/legal/LegalConstants';
+import LegalPage from '../../components/legal/LegalPage';
+import CounterSwitch from '../../components/legal/CounterSwitch';
 
 export default function Privacy() {
-  useSeo({
+  useSEO({
     title: 'Privacy Policy | Southeast Arbor Care',
     description:
       'What the Southeast Arbor Care website collects, why, who else sees it, and how to switch the visit counter off.',

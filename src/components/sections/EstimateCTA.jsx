@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
-export default function EstimateCta({
+export default function EstimateCTA({
   heading = 'Send us a photo of the tree, and we call with a number the same day.',
   body = 'Estimates are free, and there is no charge until the work is finished and the yard is clean.',
 }) {

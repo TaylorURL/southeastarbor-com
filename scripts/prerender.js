@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 
 const DIST = 'dist';
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
-const entry = pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href;
+const entry = pathToFileURL(join(process.cwd(), 'dist-ssr/EntryServer.js')).href;
 const { render, prepare, paths, company } = await import(entry);
 await prepare();
 

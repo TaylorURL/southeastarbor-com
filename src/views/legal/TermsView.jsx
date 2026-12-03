@@ -1,10 +1,10 @@
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema } from '../lib/structured-data';
-import { TERMS_SECTIONS, TERMS_UPDATED } from '../content/legal';
-import LegalPage from '../components/legal/LegalPage';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import { TERMS_SECTIONS, TERMS_UPDATED } from '../../constants/legal/LegalConstants';
+import LegalPage from '../../components/legal/LegalPage';
 
 export default function Terms() {
-  useSeo({
+  useSEO({
     title: 'Terms of Use | Southeast Arbor Care',
     description:
       'The terms for using the Southeast Arbor Care website. Tree work itself is governed by the written estimate you accept.',

@@ -6,7 +6,9 @@ const { version } = JSON.parse(readFileSync('./package.json', 'utf8'));
 
 // The browser's own chrome takes its colour from a meta tag that cannot read a
 // custom property, so the build copies the value out of the token block.
-const themeColor = readFileSync('./src/index.css', 'utf8').match(/--bark-950:\s*([^;]+);/)[1];
+const themeColor = readFileSync('./src/styles/index.css', 'utf8').match(
+  /--bark-950:\s*([^;]+);/,
+)[1];
 const tokenColor = {
   name: 'token-colour',
   transformIndexHtml: (html) => html.replace('%THEME_COLOR%', themeColor),

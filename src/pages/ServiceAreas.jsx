@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
-import { areas } from '../content/areas';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema } from '../lib/structured-data';
-import Photo from '../components/Photo';
+import { areas } from '../constants/areas/AreaConstants';
+import { useSEO } from '../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../utils/seo/StructuredDataUtility';
+import Photo from '../components/media/Photo';
 import PageHeader from '../components/sections/PageHeader';
-import EstimateCta from '../components/sections/EstimateCta';
+import EstimateCTA from '../components/sections/EstimateCTA';
 
 export default function ServiceAreas() {
-  useSeo({
+  useSEO({
     title: 'Tree Service Areas Near Pasadena, TX | Southeast Arbor Care',
     description:
       'Southeast Arbor Care works Pasadena, Deer Park, La Porte, Clear Lake and Webster, Baytown and southeast Houston. One page for each, with what the trees there actually need.',
@@ -58,7 +58,7 @@ export default function ServiceAreas() {
           ))}
         </div>
       </section>
-      <EstimateCta />
+      <EstimateCTA />
     </>
   );
 }

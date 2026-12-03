@@ -1,11 +1,11 @@
-import { company } from '../content/company';
-import { reviews, reviewTotals } from '../content/reviews';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema } from '../lib/structured-data';
-import PageHeader from '../components/sections/PageHeader';
-import ReviewCard from '../components/reviews/ReviewCard';
-import EstimateCta from '../components/sections/EstimateCta';
-import BrandMark from '../components/brand/BrandMark';
+import { company } from '../../constants/company/CompanyConstants';
+import { reviews, reviewTotals } from '../../constants/reviews/ReviewConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import PageHeader from '../../components/sections/PageHeader';
+import ReviewCard from '../../components/reviews/ReviewCard';
+import EstimateCTA from '../../components/sections/EstimateCTA';
+import BrandMark from '../../components/brand/BrandMark';
 
 const profiles = [
   { label: 'Google', href: company.social.google, note: 'The reviews on our map listing' },
@@ -15,7 +15,7 @@ const profiles = [
 ].filter((profile) => profile.href);
 
 export default function Reviews() {
-  useSeo({
+  useSEO({
     title: 'Reviews of Southeast Arbor Care | Pasadena, TX',
     description: `${reviewTotals.label} across ${reviewTotals.sources}, averaging ${reviewTotals.rating} stars. Read them and leave one.`,
     path: '/reviews',
@@ -62,7 +62,7 @@ export default function Reviews() {
         </div>
       </section>
 
-      <EstimateCta
+      <EstimateCTA
         heading="Had us out before? Leave a review."
         body="It takes a minute and it is worth more to a family business than any advertising we could buy."
       />

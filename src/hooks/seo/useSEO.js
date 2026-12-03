@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect } from 'react';
-import { company } from '../content/company.js';
+import { company } from '../../constants/company/CompanyConstants.js';
 
 /**
  * Every tag a crawler or a link preview reads is declared by the page it
  * describes: title, description, canonical, robots, Open Graph, the share
  * card and JSON-LD. A page that sets three of them is the failure that is hard
- * to notice, so all of them come from one `useSeo` call per page.
+ * to notice, so all of them come from one `useSEO` call per page.
  *
  * The build renders each page once and writes what that call declared into
  * the document's head, so the tags are in the HTML before any script runs. In
@@ -64,7 +64,7 @@ function upsertTag(tagName, key, value) {
 }
 
 /** A page that has nothing to describe - an unknown slug - passes null and leaves the head to whatever it renders instead. */
-export function useSeo(props) {
+export function useSEO(props) {
   const collect = useContext(HeadContext);
   const head = props ? headFor(props) : null;
   if (collect && head) collect.head = head;

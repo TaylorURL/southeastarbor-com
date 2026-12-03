@@ -1,5 +1,5 @@
 /**
- * The palette lives in src/index.css as custom properties. This file is the
+ * The palette lives in src/styles/index.css as custom properties. This file is the
  * Tailwind view of that same source rather than a second copy of it, so every
  * utility resolves to a token a theme can rewrite. Nothing here holds a colour.
  */

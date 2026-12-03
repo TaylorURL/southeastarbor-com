@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Photo from '../Photo';
+import Photo from '../media/Photo';
 
 /**
  * A photograph carries the page rather than sitting beside it. The scrim is two

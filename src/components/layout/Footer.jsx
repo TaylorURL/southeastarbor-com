@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import SplitRail from '@taylorurl/split-rail';
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 import BrandMark from '../brand/BrandMark';
-import { THEMES, useTheme } from '../../lib/theme';
+import { THEMES, useTheme } from '../../hooks/theme/useTheme';
 
 const profiles = [
   ['BBB', company.social.bbb],

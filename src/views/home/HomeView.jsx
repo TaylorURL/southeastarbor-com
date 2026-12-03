@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { company, yearsInBusiness } from '../content/company';
-import { services } from '../content/services';
-import { areas } from '../content/areas';
-import { reviews, reviewTotals } from '../content/reviews';
-import { gallery } from '../content/gallery';
-import { useSeo } from '../lib/seo';
-import { treeServiceSchema, websiteSchema } from '../lib/structured-data';
-import PhotoHero from '../components/sections/PhotoHero';
-import Photo from '../components/Photo';
-import { photoSet } from '../lib/photos';
-import ReviewCard from '../components/reviews/ReviewCard';
-import EstimateForm from '../components/forms/EstimateForm';
+import { company, yearsInBusiness } from '../../constants/company/CompanyConstants';
+import { services } from '../../constants/services/ServiceConstants';
+import { areas } from '../../constants/areas/AreaConstants';
+import { reviews, reviewTotals } from '../../constants/reviews/ReviewConstants';
+import { gallery } from '../../constants/gallery/GalleryConstants';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { treeServiceSchema, websiteSchema } from '../../utils/seo/StructuredDataUtility';
+import PhotoHero from '../../components/sections/PhotoHero';
+import Photo from '../../components/media/Photo';
+import { photoSet } from '../../utils/photos/PhotoUtility';
+import ReviewCard from '../../components/reviews/ReviewCard';
+import EstimateForm from '../../components/forms/EstimateForm';
 
 const proof = [
   [`${yearsInBusiness}`, 'years', 'same family, same trucks'],
@@ -44,7 +44,7 @@ export default function Home() {
     return () => window.removeEventListener('load', start);
   }, []);
 
-  useSeo({
+  useSEO({
     title: 'Tree Removal & Trimming, Pasadena TX | Southeast Arbor Care',
     description:
       'Family-owned tree removal, trimming, stump grinding and storm cleanup in Pasadena, Deer Park, La Porte and Clear Lake. Since 1991.',

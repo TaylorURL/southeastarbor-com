@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
 /**
  * On a phone the two things a visitor wants are the number and a form, and on
