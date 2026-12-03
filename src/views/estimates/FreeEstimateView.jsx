@@ -5,7 +5,7 @@ import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredD
 import PageHeader from '../../components/sections/PageHeader';
 import EstimateForm from '../../components/forms/EstimateForm';
 
-export default function FreeEstimate() {
+export default function FreeEstimateView() {
   useSEO({
     title: 'Free Tree Estimate in Pasadena, TX | Southeast Arbor Care',
     description:

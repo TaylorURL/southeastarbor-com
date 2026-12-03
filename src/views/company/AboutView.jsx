@@ -4,7 +4,7 @@ import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import PageHeader from '../../components/sections/PageHeader';
 import EstimateCTA from '../../components/sections/EstimateCTA';
 
-export default function About() {
+export default function AboutView() {
   useSEO({
     title: `About Southeast Arbor Care | Pasadena, TX Since ${company.foundedYear}`,
     description: `${company.owner} has run Southeast Arbor Care out of Pasadena for ${yearsInBusiness} years. Fully insured, BBB accredited, and paid only when the work is finished.`,

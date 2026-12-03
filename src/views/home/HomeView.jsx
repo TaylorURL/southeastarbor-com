@@ -25,7 +25,7 @@ const proof = [
 const featured = services.filter((s) => ['tree-removal', 'storm-and-emergency'].includes(s.slug));
 const rest = services.filter((s) => !['tree-removal', 'storm-and-emergency'].includes(s.slug));
 
-export default function Home() {
+export default function HomeView() {
   // The video and its poster wait until the page is otherwise loaded: the video
   // outweighs every photo here, and loading it early leaves photo frames empty.
   const [playFootage, setPlayFootage] = useState(false);

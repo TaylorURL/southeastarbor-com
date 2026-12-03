@@ -13,7 +13,7 @@ const profiles = [
   ['BBB', company.social.bbb],
 ].filter(([, href]) => href);
 
-export default function Contact() {
+export default function ContactView() {
   useSEO({
     title: 'Contact Southeast Arbor Care | Pasadena, TX',
     description: `Call Southeast Arbor Care at ${company.phone}, Monday to Saturday 8 to 6. The shop is at ${company.address.street} in Pasadena, Texas. ${company.afterHoursNote}`,

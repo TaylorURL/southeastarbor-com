@@ -3,7 +3,7 @@ import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import { TERMS_SECTIONS, TERMS_UPDATED } from '../../constants/legal/LegalConstants';
 import LegalPage from '../../components/legal/LegalPage';
 
-export default function Terms() {
+export default function TermsView() {
   useSEO({
     title: 'Terms of Use | Southeast Arbor Care',
     description:

@@ -5,7 +5,7 @@ import Photo from '../../components/media/Photo';
 import PhotoHero from '../../components/sections/PhotoHero';
 import EstimateCTA from '../../components/sections/EstimateCTA';
 
-export default function OurWork() {
+export default function OurWorkView() {
   useSEO({
     title: 'Our Work: Tree Removal and Trimming | Southeast Arbor Care',
     description:

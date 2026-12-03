@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import NotFound from '../errors/NotFoundView';
+import NotFoundView from '../errors/NotFoundView';
 import { areaBySlug, areas } from '../../constants/areas/AreaConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { company } from '../../constants/company/CompanyConstants';
@@ -8,7 +8,7 @@ import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredD
 import PhotoHero from '../../components/sections/PhotoHero';
 import EstimateForm from '../../components/forms/EstimateForm';
 
-export default function AreaDetail() {
+export default function AreaDetailView() {
   const { slug } = useParams();
   const area = areaBySlug(slug);
 
@@ -28,7 +28,7 @@ export default function AreaDetail() {
     },
   );
 
-  if (!area) return <NotFound />;
+  if (!area) return <NotFoundView />;
 
   return (
     <>

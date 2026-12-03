@@ -14,7 +14,7 @@ const profiles = [
   { label: 'Nextdoor', href: company.social.nextdoor, note: '49 neighborhood faves' },
 ].filter((profile) => profile.href);
 
-export default function Reviews() {
+export default function ReviewsView() {
   useSEO({
     title: 'Reviews of Southeast Arbor Care | Pasadena, TX',
     description: `${reviewTotals.label} across ${reviewTotals.sources}, averaging ${reviewTotals.rating} stars. Read them and leave one.`,

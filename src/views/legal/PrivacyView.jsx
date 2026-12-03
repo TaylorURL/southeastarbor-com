@@ -4,7 +4,7 @@ import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from '../../constants/legal/LegalCo
 import LegalPage from '../../components/legal/LegalPage';
 import CounterSwitch from '../../components/legal/CounterSwitch';
 
-export default function Privacy() {
+export default function PrivacyView() {
   useSEO({
     title: 'Privacy Policy | Southeast Arbor Care',
     description:

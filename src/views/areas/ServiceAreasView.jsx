@@ -6,7 +6,7 @@ import Photo from '../../components/media/Photo';
 import PageHeader from '../../components/sections/PageHeader';
 import EstimateCTA from '../../components/sections/EstimateCTA';
 
-export default function ServiceAreas() {
+export default function ServiceAreasView() {
   useSEO({
     title: 'Tree Service Areas Near Pasadena, TX | Southeast Arbor Care',
     description:
