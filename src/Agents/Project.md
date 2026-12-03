@@ -1,0 +1,22 @@
+# Southeast Arbor Care
+
+Website for a family-owned tree service in Pasadena, Texas. Each page is a finished HTML document before any JavaScript runs, then React hydrates it.
+
+## Content
+
+- All site text and lists come from `src/constants/*`. A new town is one more entry in a list. The JSON-LD is built from the same modules, so it can't drift from the page.
+- Set `stormMode` in `src/constants/company/CompanyConstants.js` to show the storm banner, with the phone number, on every page.
+- The estimate form validates in the browser but is not wired to an endpoint yet.
+- Put photos through `scripts/photos.sh` (640, 1080 and 1600 px WebP, each under a byte cap). Commit only the WebP files.
+
+## Build
+
+- `npm run build` runs a client build, an SSR build of `src/EntryServer.jsx`, then `scripts/prerender.js`, which writes one HTML file per route with its title, meta, JSON-LD and a hero image preload.
+- The route wrapper in `src/constants/routes/RouteConstants.js` uses `React.lazy` only until a page's chunk has loaded. After that it renders straight through, which stops hydration flashing a fallback over markup already on screen.
+- A failed chunk load retries twice, 300 ms apart, then reloads the tab once (`src/services/routes/RouteRecoveryService.js`). After that it only reports, and the prerendered page stays readable.
+- Keep the build target `es2019`. A browser one version short of optional chaining rejects the whole module and the page never hydrates.
+
+## Commands
+
+- `npm install`, `npm run dev` (http://localhost:5199), `npm run build`.
+- Needs Node 22 or newer. `VITE_SITE_URL` overrides the canonical origin.
