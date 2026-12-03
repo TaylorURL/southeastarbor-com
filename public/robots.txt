@@ -1,6 +1,5 @@
-# Search engines and AI assistants are both welcome to read the site. A
-# homeowner asking an assistant for a tree service in Pasadena should be able
-# to get this company's number back from it.
+# Search engines and AI assistants are both welcome, so an assistant asked for a tree
+# service in Pasadena can give back this company's number.
 User-agent: *
 Allow: /
 
