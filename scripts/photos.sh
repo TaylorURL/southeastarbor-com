@@ -1,9 +1,6 @@
 #!/bin/sh
-# Cuts every original .jpg in a directory into the three WebP widths the site
-# serves. The originals are not kept in the repository: the published files are
-# what the site needs, and git history holds the JPEGs they were first cut from.
-# Each width is held under a byte ceiling, because a detailed canopy at a fixed
-# quality comes out three times the size of a clear sky.
+# Cuts each original .jpg into the site's three WebP widths; commit only the WebP.
+# Each width has a byte cap: at a fixed quality a busy canopy is 3x a clear sky.
 #
 #     sh scripts/photos.sh <directory of originals>
 #     (needs sips and cwebp; macOS ships the first)
