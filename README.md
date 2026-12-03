@@ -6,8 +6,6 @@ Website for a family-owned tree service in Pasadena, Texas.
 
 [southeastarbor.com](https://southeastarbor.com)
 
-<img src="https://img.shields.io/badge/version-2026.47.0-1f4a32?style=for-the-badge" alt="Version 2026.47.0" />
-
 Services, the towns it works in, reviews, a gallery and an estimate form. Each page is a finished HTML document before any JavaScript runs, then React hydrates it.
 
 Everything on the site comes from plain modules in `src/content/`. A new town is one more entry in a list, and the JSON-LD is built from the same modules, so the structured data can't drift from the page. If a storm rolls through, set `stormMode` in `src/content/company.js` and every page gets a banner with the phone number.
