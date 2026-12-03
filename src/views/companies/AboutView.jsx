@@ -1,4 +1,4 @@
-import { company, yearsInBusiness } from '../../constants/company/CompanyConstants';
+import { company, yearsInBusiness } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import PageHeader from '../../components/sections/PageHeader';

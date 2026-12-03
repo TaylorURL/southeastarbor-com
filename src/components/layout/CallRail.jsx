@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 /** Phone-only bar above the safe-area inset; the footer has matching bottom padding
  * so the bar never covers its last line. */

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 export default function EstimateCTA({
   heading = 'Send us a photo of the tree, and we call with a number the same day.',

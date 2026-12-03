@@ -1,4 +1,4 @@
-import { company, hasAddress } from '../../constants/company/CompanyConstants.js';
+import { company, hasAddress } from '../../constants/companies/CompanyConstants.js';
 import { reviewTotals } from '../../constants/reviews/ReviewConstants.js';
 import { areas } from '../../constants/areas/AreaConstants.js';
 

@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import NotFoundView from '../errors/NotFoundView';
 import { areaBySlug, areas } from '../../constants/areas/AreaConstants';
 import { services } from '../../constants/services/ServiceConstants';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';
