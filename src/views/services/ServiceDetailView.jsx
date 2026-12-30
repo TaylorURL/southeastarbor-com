@@ -6,7 +6,7 @@ import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, serviceSchema } from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';
-import EstimateForm from '../../components/forms/EstimateForm';
+import CallCard from '../../components/sections/CallCard';
 import Plate from '../../components/art/Plate';
 
 export default function ServiceDetailView() {
@@ -84,7 +84,6 @@ export default function ServiceDetailView() {
                   If the tree is already on the house, call.
                 </p>
                 <p className="mt-2 leading-relaxed text-body">
-                  Do not wait on a form.{' '}
                   <a href={`tel:${company.phoneHref}`} className="link-inline">
                     {company.phone}
                   </a>{' '}
@@ -122,7 +121,7 @@ export default function ServiceDetailView() {
           </div>
 
           <aside className="lg:sticky lg:top-32 lg:self-start">
-            <EstimateForm />
+            <CallCard />
           </aside>
         </div>
       </section>

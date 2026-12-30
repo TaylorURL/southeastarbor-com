@@ -1,14 +1,14 @@
-/** Every claim here describes something the site does (estimate form, visit counter,
+/** Every claim here describes something the site does (visit counter,
  * error reporter, host). Change it when the code stops doing one of them. */
-export const PRIVACY_UPDATED = 'September 2026';
+export const PRIVACY_UPDATED = 'December 2026';
 
 export const PRIVACY_SECTIONS = [
   {
     id: 'what-we-collect',
     heading: 'What we collect',
     body: [
-      'The estimate form asks for your name, a phone number, the address of the tree and a description of the job. Nothing else on the site asks you for anything.',
-      'The site counts visits: which page was opened, the page you arrived from, your browser, screen size, language and time zone, and how long the page was on screen. It keeps a random number in your browser so a second visit counts as the same visitor rather than a new one. That number is not your name and is not linked to anything you send us.',
+      'The site does not ask you for your name, phone number or address.',
+      'The site counts visits: which page was opened, the page you arrived from, your browser, screen size, language and time zone, and how long the page was on screen. It keeps a random number in your browser so a second visit counts as the same visitor rather than a new one. That number is not your name.',
       'When a page breaks in your browser, the site records the error, the page address and the browser version so we can fix the problem. That record carries no name and no phone number.',
     ],
   },
@@ -16,9 +16,8 @@ export const PRIVACY_SECTIONS = [
     id: 'why-we-collect-it',
     heading: 'Why we collect it',
     body: [
-      'To answer you. We use an estimate request to call you back, walk the job and quote it, and for nothing else.',
       'Visit counts and error records tell us which pages people use and when one stops working.',
-      'We do not sell anything you send us or anything the site records.',
+      'We do not sell anything the site records.',
     ],
   },
   {
@@ -40,7 +39,7 @@ export const PRIVACY_SECTIONS = [
   },
 ];
 
-export const TERMS_UPDATED = 'September 2026';
+export const TERMS_UPDATED = 'December 2026';
 
 export const TERMS_SECTIONS = [
   {
@@ -55,7 +54,6 @@ export const TERMS_SECTIONS = [
     heading: 'What the site says',
     body: [
       'Service descriptions on this site describe the work we normally do. They are a starting point for a conversation, not a price or an offer, and the only figure that binds either of us is the one on a written estimate.',
-      'Sending the estimate form asks us to call you. It does not book a visit or reserve a date until we have spoken.',
       'The photographs on the gallery page are licensed stock images standing in for our own job photographs, and are labelled as such on that page.',
     ],
   },
@@ -63,7 +61,7 @@ export const TERMS_SECTIONS = [
     id: 'using-the-site',
     heading: 'Using the site',
     body: [
-      'Read it, print it, send it to a neighbour. Do not scrape it, republish it as your own, or use the form to send anything you would not want a person to read.',
+      'Read it, print it, send it to a neighbour. Do not scrape it or republish it as your own.',
     ],
   },
   {

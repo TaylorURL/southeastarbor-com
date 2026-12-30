@@ -6,7 +6,7 @@ import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';
-import EstimateForm from '../../components/forms/EstimateForm';
+import CallCard from '../../components/sections/CallCard';
 
 export default function AreaDetailView() {
   const { slug } = useParams();
@@ -92,7 +92,7 @@ export default function AreaDetailView() {
           </div>
 
           <aside className="lg:sticky lg:top-32 lg:self-start">
-            <EstimateForm />
+            <CallCard />
           </aside>
         </div>
       </section>

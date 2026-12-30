@@ -22,7 +22,7 @@ export default function PrivacyView() {
     <LegalPage
       eyebrow="Privacy"
       title="What this site keeps, and why"
-      intro="The short version is that it keeps very little: what you type into the estimate form, and anonymous visit counts."
+      intro="The short version is that it keeps very little: anonymous visit counts, and a record when a page breaks."
       updated={PRIVACY_UPDATED}
       sections={PRIVACY_SECTIONS}
     >

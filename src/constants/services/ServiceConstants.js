@@ -68,7 +68,7 @@ export const services = [
     short: 'Hurricane season work: split leaders, hangers, and trees on a roof.',
     urgent: true,
     intro:
-      'When a limb is already through the soffit, the useful thing is a truck, not a form. This is the one service on this site where calling beats everything else, and the phone is answered after hours.',
+      'When a limb is already through the soffit, the useful thing is a truck. This is the one service on this site where calling beats everything else, and the phone is answered after hours.',
     detail: [
       'We work storm damage across Pasadena, Deer Park, La Porte and the Clear Lake side, with priority on anything over a structure or a drive.',
       'Hangers and split leaders get made safe first, then the cleanup gets scheduled. Making it safe does not wait on an insurance adjuster.',

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { company } from '../../constants/companies/CompanyConstants';
 
 export default function EstimateCTA({
-  heading = 'Send us a photo of the tree, and we call with a number the same day.',
+  heading = 'Call and tell us what the tree is doing.',
   body = 'Estimates are free, and there is no charge until the work is finished and the yard is clean.',
 }) {
   return (
