@@ -11,7 +11,7 @@ import PhotoHero from '../../components/sections/PhotoHero';
 import Photo from '../../components/media/Photo';
 import { photoSet } from '../../utils/photos/PhotoUtility';
 import ReviewCard from '../../components/reviews/ReviewCard';
-import EstimateForm from '../../components/forms/EstimateForm';
+import CallCard from '../../components/sections/CallCard';
 
 const proof = [
   [`${yearsInBusiness}`, 'years', 'same family, same trucks'],
@@ -295,13 +295,13 @@ export default function HomeView() {
         />
         <div className="shell relative grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_440px] lg:items-center">
           <div>
-            <h2 className="display h1 text-paper-50">Send a photo. We quote it same day.</h2>
+            <h2 className="display h1 text-paper-50">Call us about the tree.</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-moss-200">
               Estimates are free and there is no charge until the work is finished and the yard is
               clean. {company.afterHoursNote}
             </p>
           </div>
-          <EstimateForm />
+          <CallCard />
         </div>
       </section>
     </>

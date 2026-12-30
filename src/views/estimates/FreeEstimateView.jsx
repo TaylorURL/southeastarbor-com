@@ -3,13 +3,12 @@ import { areas } from '../../constants/areas/AreaConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
 import PageHeader from '../../components/sections/PageHeader';
-import EstimateForm from '../../components/forms/EstimateForm';
+import CallCard from '../../components/sections/CallCard';
 
 export default function FreeEstimateView() {
   useSEO({
     title: 'Free Tree Estimate in Pasadena, TX | Southeast Arbor Care',
-    description:
-      'Send a photo and an address and get a real number back the same day. Free estimates, no obligation, and nothing charged until the work is finished.',
+    description: `Call Southeast Arbor Care at ${company.phone} for a free tree estimate in Pasadena, TX. No obligation, and nothing charged until the work is finished.`,
     path: '/free-estimate',
     jsonLd: [
       treeServiceSchema(areas.map((a) => a.name)),
@@ -25,45 +24,21 @@ export default function FreeEstimateView() {
       <PageHeader
         eyebrow="Free estimate"
         title="Tell us what the tree is doing"
-        intro="Four fields and a photo. Terry calls back with a number, or comes out and walks it with you — whichever the job needs."
+        intro="Call and we set a time to come out and walk the job with you. The estimate is free."
         crumbs={[{ name: 'Home', path: '/' }]}
       />
 
       <section className="py-14 md:py-20">
         <div className="shell grid gap-12 lg:grid-cols-[440px_1fr] lg:items-start">
-          <EstimateForm compact />
+          <CallCard />
 
           <div className="space-y-8">
-            <div>
-              <h2 className="display h2 text-heading">Or just call. It is usually faster.</h2>
-              <a
-                href={`tel:${company.phoneHref}`}
-                className="pressable mt-3 block py-1 mono text-[2.1rem] font-semibold leading-tight text-link hover:text-accent-ink"
-              >
-                {company.phone}
-              </a>
-              <dl className="mt-4 space-y-1.5 text-[0.95rem] text-body">
-                {company.hours.map((entry) => (
-                  <div key={entry.days} className="flex gap-3">
-                    <dt className="font-semibold">{entry.days}</dt>
-                    <dd>{entry.hours}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-3 text-[0.95rem] font-medium text-accent-ink">
-                {company.afterHoursNote}
-              </p>
-            </div>
-
             <div className="card p-7">
               <h2 className="display h3 text-heading">What happens next</h2>
               <ol className="mt-4 space-y-4">
                 {[
-                  [
-                    'You send it',
-                    'Photo and address is enough. Most jobs can be priced from that.',
-                  ],
-                  ['We walk it', 'If the job needs eyes on it, we come out. No charge either way.'],
+                  ['You call', 'Tell us where the tree is and what it is doing.'],
+                  ['We walk it', 'We come out and look at the job. No charge either way.'],
                   ['You get it in writing', 'A written number before anybody starts a saw.'],
                   [
                     'You pay at the end',

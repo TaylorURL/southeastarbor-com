@@ -32,7 +32,7 @@ export default function ContactView() {
       <PageHeader
         eyebrow="Contact"
         title="The phone is the fastest way to reach us"
-        intro="Call during the hours below. For a quote in writing, use the estimate form."
+        intro="Call during the hours below for a free estimate."
         crumbs={[{ name: 'Home', path: '/' }]}
       />
 
@@ -62,8 +62,8 @@ export default function ContactView() {
           <div className="card p-7">
             <h2 className="display h3 text-heading">Get a quote in writing</h2>
             <p className="mt-3 leading-relaxed text-body">
-              Tell us where the tree is and what it is doing. We call back with a number or a time
-              to come look.
+              Call and tell us where the tree is and what it is doing. We come out, walk the job and
+              give you a price in writing.
             </p>
             <Link to="/free-estimate" className="btn btn-primary mt-5">
               Get a Free Estimate

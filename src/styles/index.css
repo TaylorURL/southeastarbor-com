@@ -89,7 +89,6 @@
   --raised: var(--paper-100);
   --surface: #ffffff;
   --line: rgba(22, 32, 26, 0.13);
-  --field: rgba(22, 32, 26, 0.26);
   --heading: var(--bark-900);
   --body: var(--ink-700);
   --link: var(--canopy-700);
@@ -132,7 +131,6 @@
     --raised: #141d17;
     --surface: #18231c;
     --line: rgba(242, 239, 230, 0.12);
-    --field: rgba(242, 239, 230, 0.24);
     --heading: #f2efe6;
     --body: #c3cfc6;
     --link: #9cc9aa;
@@ -146,7 +144,6 @@
   --raised: #141d17;
   --surface: #18231c;
   --line: rgba(242, 239, 230, 0.12);
-  --field: rgba(242, 239, 230, 0.24);
   --heading: #f2efe6;
   --body: #c3cfc6;
   --link: #9cc9aa;
@@ -161,7 +158,6 @@
   --raised: #232725;
   --surface: #2a2f2c;
   --line: rgba(255, 255, 255, 0.11);
-  --field: rgba(255, 255, 255, 0.22);
   --heading: #f1f2f1;
   --body: #cdd3cf;
   --link: #a9cdb4;
@@ -219,14 +215,6 @@ textarea:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--rigging-500);
   outline-offset: 3px;
-}
-
-/* A field the browser fills from its own store keeps the design's colours,
-   whichever component drew it. */
-input:-webkit-autofill,
-textarea:-webkit-autofill {
-  -webkit-text-fill-color: var(--heading);
-  box-shadow: 0 0 0 1000px var(--surface) inset;
 }
 
 /* Pressable things show a pointer, answer a tap without the double-tap delay,
@@ -478,40 +466,6 @@ summary {
   }
   .prose-body p + p {
     margin-top: 1rem;
-  }
-
-  /* Fields sit on their own surface, keep it when the browser autofills them,
-     and say they are wrong with a border and a message rather than colour alone. */
-  .field {
-    width: 100%;
-    min-height: var(--control-height);
-    border-radius: var(--radius);
-    border: 1px solid var(--field);
-    background: var(--surface);
-    color: var(--heading);
-    padding: 0.625rem 0.75rem;
-    outline: none;
-    transition: border-color var(--motion-quick) var(--ease-out);
-  }
-  .field:hover {
-    border-color: var(--body);
-  }
-  .field:focus {
-    border-color: var(--link);
-  }
-  .field[aria-invalid='true'] {
-    border-color: var(--accent-ink);
-    border-width: 2px;
-  }
-  .field:disabled {
-    opacity: 0.55;
-  }
-  .field:-webkit-autofill,
-  .field:-webkit-autofill:hover,
-  .field:-webkit-autofill:focus {
-    -webkit-text-fill-color: var(--heading);
-    box-shadow: 0 0 0 1000px var(--surface) inset;
-    caret-color: var(--heading);
   }
 
   /* The status strip scrolls away above one sticky bar; each of the bar's groups
