@@ -1,4 +1,4 @@
-import { gallery, photoCredit } from '../../constants/gallery/GalleryConstants';
+import { gallery, photoCredit } from '../../constants/galleries/GalleryConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import Photo from '../../components/media/Photo';

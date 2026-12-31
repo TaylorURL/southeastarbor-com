@@ -1,7 +1,6 @@
 /** A failed chunk import leaves the page unhydrated. Retry, then reload once for
  * fresh chunk names, then stop and report: a second reload would loop. */
 
-/** One reload per tab, and the flag is what makes it one rather than a loop. */
 export const RELOAD_KEY = 'route-chunk-reload';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

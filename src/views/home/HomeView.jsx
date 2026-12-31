@@ -4,7 +4,7 @@ import { company, yearsInBusiness } from '../../constants/companies/CompanyConst
 import { services } from '../../constants/services/ServiceConstants';
 import { areas } from '../../constants/areas/AreaConstants';
 import { reviews, reviewTotals } from '../../constants/reviews/ReviewConstants';
-import { gallery } from '../../constants/gallery/GalleryConstants';
+import { gallery } from '../../constants/galleries/GalleryConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { treeServiceSchema, websiteSchema } from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';

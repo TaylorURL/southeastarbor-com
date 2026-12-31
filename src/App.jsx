@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/layout/Layout';
-import { notFound, routes } from './constants/routes/RouteConstants';
+import { notFound, routes } from './services/routes/RouteService';
 
 function ScrollToTop() {
   const { pathname } = useLocation();

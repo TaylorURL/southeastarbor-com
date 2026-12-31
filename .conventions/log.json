@@ -1,0 +1,127 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "22975ec590b2 md-files:0872992c8f78",
+    "README.md": "be20445ff497",
+    "eslint.config.js": "da9d290b00f1",
+    "middleware.js": "0912d85baaba",
+    "postcss.config.js": "08910ce1d5cd",
+    "scripts/PrerenderService.js": "217d598d41b9",
+    "scripts/photos.sh": "64a3f406e5ec",
+    "src/App.jsx": "10801954f4f2",
+    "src/EntryServer.jsx": "cd9ae665b948",
+    "src/components/art/Plate.jsx": "3a36eeaa379f",
+    "src/components/brand/BrandMark.jsx": "61d7ddd988ad",
+    "src/components/layout/CallRail.jsx": "ea7a395b501a",
+    "src/components/layout/ClickSpark.jsx": "e4d052d57630",
+    "src/components/layout/Footer.jsx": "176c74929cd4",
+    "src/components/layout/Header.jsx": "046c84fa7087",
+    "src/components/layout/Layout.jsx": "06258288ed89",
+    "src/components/layout/StormBanner.jsx": "5aa7fb736902",
+    "src/components/legal/LegalPage.jsx": "984cf4859caa",
+    "src/components/media/Photo.jsx": "20ddf98a47df",
+    "src/components/reviews/ReviewCard.jsx": "c87990aaf925",
+    "src/components/sections/CallCard.jsx": "564994dec3a7",
+    "src/components/sections/EstimateCTA.jsx": "7796a2e756f2",
+    "src/components/sections/PageHeader.jsx": "e50f9a0deda8",
+    "src/components/sections/PhotoHero.jsx": "708fb6d9e876",
+    "src/constants/areas/AreaConstants.js": "c397d81afbfd",
+    "src/constants/companies/CompanyConstants.js": "8275273660cc",
+    "src/constants/galleries/GalleryConstants.js": "a7df8451561c",
+    "src/constants/legal/LegalConstants.js": "90a445e085d6",
+    "src/constants/reviews/ReviewConstants.js": "109922d217be",
+    "src/constants/routes/RouteConstants.js": "5e2d31958ba0",
+    "src/constants/services/ServiceConstants.js": "5ca333b4d88d",
+    "src/context/seo/HeadContext.js": "bee7ee5d80ff",
+    "src/hooks/seo/useSEO.js": "31e12701ae9f",
+    "src/hooks/themes/useTheme.js": "5de18b0d9d7a",
+    "src/main.jsx": "330f7e405a55",
+    "src/services/routes/RouteRecoveryService.js": "a932206cbc35",
+    "src/services/routes/RouteService.js": "97ce454fa949",
+    "src/utils/photos/PhotoUtility.js": "73582fa24cac",
+    "src/utils/seo/StructuredDataUtility.js": "5b42621b0b92",
+    "src/views/areas/AreaDetailView.jsx": "eaa3823771d8",
+    "src/views/areas/ServiceAreasView.jsx": "c7ed2e8898cf",
+    "src/views/companies/AboutView.jsx": "684c830537a2",
+    "src/views/companies/ContactView.jsx": "921b5395f085",
+    "src/views/errors/NotFoundView.jsx": "f53fb49dc0a3",
+    "src/views/estimates/FreeEstimateView.jsx": "0ee309abdcd7",
+    "src/views/home/HomeView.jsx": "1a2a9f24690e",
+    "src/views/legal/PrivacyView.jsx": "b75bf4faa1c6",
+    "src/views/legal/TermsView.jsx": "ff8a4e25c37b",
+    "src/views/legal/parts/CounterSwitch.jsx": "03892d958a42",
+    "src/views/reviews/ReviewsView.jsx": "3d7672173464",
+    "src/views/services/ServiceDetailView.jsx": "75027224a7cc",
+    "src/views/services/ServicesView.jsx": "e52d5584a556",
+    "src/views/work/OurWorkView.jsx": "c558e590f89b",
+    "tailwind.config.js": "bcfeb8524327",
+    "vite.config.js": "38a0eedf7bcb"
+  },
+  "states": {
+    "middleware pause answer": {
+      "writers": "middleware.js",
+      "guard": "none needed: both ask the same endpoint and a kept answer expires after 60 s, middleware.js:23",
+      "verdict": "harmless"
+    },
+    "theme choice (localStorage theme)": {
+      "writers": "src/hooks/themes/useTheme.js",
+      "guard": "none needed: each write is a full choice made by a click, the last one stands",
+      "verdict": "harmless"
+    },
+    "visit counter choice (localStorage visits-uncounted)": {
+      "writers": "src/views/legal/parts/CounterSwitch.jsx",
+      "guard": "none needed: each write sets the state its button names, never a flip of the stored value",
+      "verdict": "harmless"
+    },
+    "route reload flag (sessionStorage route-chunk-reload)": {
+      "writers": "src/services/routes/RouteRecoveryService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "bundle reload flag (sessionStorage bundle-reload)": {
+      "writers": "scripts/PrerenderService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "loaded page chunk": {
+      "writers": "src/services/routes/RouteService.js",
+      "guard": "none needed: both resolve to the same module",
+      "verdict": "harmless"
+    },
+    "document head tags": {
+      "writers": "src/hooks/seo/useSEO.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "error reporter console switch (localStorage reporter-console)": {
+      "writers": "index.html",
+      "guard": "none needed: set only from an address parameter, the last one stands",
+      "verdict": "harmless"
+    },
+    "built pages in dist": {
+      "writers": "scripts/PrerenderService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "photo files": {
+      "writers": "scripts/photos.sh",
+      "guard": "none needed",
+      "verdict": "one writer"
+    }
+  },
+  "kept": {
+    "api": "c59cd0d0b7cd"
+  },
+  "misses": [],
+  "seal": "538a01107a42"
+}

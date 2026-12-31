@@ -155,7 +155,6 @@ function Feature({ kind, onNavigate }) {
   );
 }
 
-/** One group's columns and its promoted cell, the content the panel swaps. */
 function GroupPanel({ group, onNavigate }) {
   return (
     <div className="nav-swap shell grid gap-10 py-10 md:grid-cols-2 lg:grid-cols-[1fr_1fr_18rem]">
@@ -213,7 +212,6 @@ export default function Header() {
     setMenuOpen(false);
   };
 
-  // A route change closes whatever was open.
   useEffect(close, [pathname]);
 
   // The panel stays mounted while it moves between groups, so its ground is
@@ -402,8 +400,6 @@ export default function Header() {
           </div>
         )}
 
-        {/* The phone menu: every group under its heading, rows a thumb can hit,
-            scrolling inside itself on a short screen. */}
         <div
           id="mobile-nav"
           hidden={!menuOpen}
