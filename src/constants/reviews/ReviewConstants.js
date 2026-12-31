@@ -1,4 +1,4 @@
-/** Quotes copied from BBB, Yelp and Nextdoor, kept here instead of a widget: review
+/** Quotes are kept here instead of in a widget: review
  * scripts block rendering and give crawlers no text. */
 export const reviewTotals = {
   rating: 5,

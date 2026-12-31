@@ -77,7 +77,6 @@ export function breadcrumbSchema(trail) {
   };
 }
 
-/** The site itself, named as the business names itself, and who publishes it. */
 export function websiteSchema() {
   return {
     '@context': 'https://schema.org',

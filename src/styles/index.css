@@ -112,7 +112,6 @@
   --nav-open: var(--motion-slide);
   --nav-ease: var(--ease-out);
 
-  /* The one shadow. */
   --shadow-bar: 0 6px 18px -12px rgba(17, 26, 20, 0.35);
   --radius: 4px;
 
@@ -303,7 +302,6 @@ summary {
     letter-spacing: -0.012em;
   }
 
-  /* Figures, labels and anything measured. */
   /* Opt-in: in prose, tabular figures widen punctuation, so $1,430 reads as $1 , 430. */
   .mono {
     font-family: 'Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -365,7 +363,6 @@ summary {
     );
   }
 
-  /* Anything pressable gives under the finger. */
   .pressable {
     transition:
       color var(--motion-quick) var(--ease-out),
@@ -434,7 +431,6 @@ summary {
     border-radius: var(--radius);
   }
 
-  /* A card that is a link lifts its border on hover and gives on press. */
   .card-link {
     transition:
       border-color var(--motion-quick) var(--ease-out),

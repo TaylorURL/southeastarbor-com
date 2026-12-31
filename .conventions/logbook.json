@@ -1,0 +1,23 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 55,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "src/constants/routes/RouteConstants.js": "review finding 3 accepted; the table of pages stays, the loading and lookup moved to src/services/routes/RouteService.js",
+    "src/constants/reviews/ReviewConstants.js": "review finding 2 accepted; the wrong source list is gone and the reason stays",
+    ".agents/Project.md": "review finding 1 accepted; it now says where page copy sits and names the menu and llms.txt as typed by hand",
+    "loop": "rounds were run directly against step 3's end conditions, since the worktree is on another machine",
+    "README.md": "no logo, since the logo rule covers personal repos and this is an organization repo",
+    "src/components/legal/LegalPage.jsx": "stays a component; two views use it",
+    "eslint.config.js, postcss.config.js, tailwind.config.js, vite.config.js": "names their tools look up",
+    "middleware.js": "stays at the top under this name; Vercel looks the file up by it",
+    "src/components/layout, src/components/brand": "layout, brand, art, media, legal, seo, home and work stay; they are mass nouns or the site's own page names, the same in the sibling repos"
+  },
+  "misses": []
+}

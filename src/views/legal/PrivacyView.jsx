@@ -2,7 +2,7 @@ import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from '../../constants/legal/LegalConstants';
 import LegalPage from '../../components/legal/LegalPage';
-import CounterSwitch from '../../components/legal/CounterSwitch';
+import CounterSwitch from './parts/CounterSwitch';
 
 export default function PrivacyView() {
   useSEO({

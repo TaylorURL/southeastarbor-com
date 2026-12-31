@@ -1,6 +1,5 @@
 import { company } from '../../constants/companies/CompanyConstants';
 
-/** The phone number and hours, on any page where a visitor asks for an estimate. */
 export default function CallCard() {
   return (
     <div className="card p-6 sm:p-7">

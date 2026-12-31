@@ -2,9 +2,9 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import { HeadContext } from './context/seo/HeadContext';
-import { notFound, routes } from './constants/routes/RouteConstants';
+import { notFound, routes } from './services/routes/RouteService';
 
-export { paths } from './constants/routes/RouteConstants';
+export { paths } from './services/routes/RouteService';
 export { company } from './constants/companies/CompanyConstants';
 
 /** Every page chunk in hand, so nothing renders as a loading state. */
