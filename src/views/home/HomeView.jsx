@@ -11,11 +11,12 @@ import PhotoHero from '../../components/sections/PhotoHero';
 import Photo from '../../components/media/Photo';
 import { photoSet } from '../../utils/photos/PhotoUtility';
 import ReviewCard from '../../components/reviews/ReviewCard';
+import GuideCards from '../../components/content/GuideCards';
 import CallCard from '../../components/sections/CallCard';
 
 const proof = [
   [`${yearsInBusiness}`, 'years', 'same family, same trucks'],
-  ['5.0', 'stars', 'across every review site'],
+  [reviewTotals.google.rating, 'stars', `over ${reviewTotals.google.floor} Google reviews`],
   ['A+', 'bbb', 'accredited since 2016'],
   ['$0', 'up front', 'you pay when the yard is clean'],
   ['24', 'hours', 'storm and emergency calls'],
@@ -27,16 +28,24 @@ const rest = services.filter((s) => !['tree-removal', 'storm-and-emergency'].inc
 
 export default function HomeView() {
   // The video and its poster wait until the page is otherwise loaded: the video
-  // outweighs every photo here, and loading it early leaves photo frames empty.
+  // outweighs every photo here, and loading it early leaves photo frames empty. Phones
+  // and data savers keep the poster.
+  const [loaded, setLoaded] = useState(false);
   const [playFootage, setPlayFootage] = useState(false);
   useEffect(() => {
+    const ready = () => {
+      setLoaded(true);
+      setPlayFootage(
+        window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
+          .matches && !navigator.connection?.saveData,
+      );
+    };
     if (document.readyState === 'complete') {
-      setPlayFootage(true);
+      ready();
       return undefined;
     }
-    const start = () => setPlayFootage(true);
-    window.addEventListener('load', start);
-    return () => window.removeEventListener('load', start);
+    window.addEventListener('load', ready);
+    return () => window.removeEventListener('load', ready);
   }, []);
 
   useSEO({
@@ -50,7 +59,7 @@ export default function HomeView() {
   return (
     <>
       <PhotoHero
-        image="/photos/hero-topping.jpg"
+        image="/photos/tree-removal-climber-sectioning-trunk.jpg"
         alt="A climber roped into the spar of a tall trunk, cutting a section away against a clear blue sky"
         eyebrow="Pasadena · Deer Park · La Porte · Clear Lake · Houston"
         title="The Pasadena tree service your neighbors already call."
@@ -109,7 +118,7 @@ export default function HomeView() {
                     className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.05]"
                   />
                   {service.urgent && (
-                    <span className="mono absolute left-0 top-6 bg-rigging-500 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white">
+                    <span className="mono absolute left-0 top-6 bg-rigging-600 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white">
                       Answered after hours
                     </span>
                   )}
@@ -131,7 +140,7 @@ export default function HomeView() {
                     to={`/services/${service.slug}`}
                     className="pressable group grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-1 py-5 hover:bg-raised active:opacity-90 sm:grid-cols-[auto_minmax(0,14rem)_1fr_auto]"
                   >
-                    <span className="mono text-[0.78rem] text-rigging-500">
+                    <span className="mono text-[0.78rem] text-accent-ink">
                       {String(i + 3).padStart(2, '0')}
                     </span>
                     <span className="display h3 text-heading group-hover:text-link">
@@ -153,7 +162,7 @@ export default function HomeView() {
         <video
           className="absolute inset-0 h-full w-full object-cover opacity-40"
           src={playFootage ? '/video/tree-work.mp4' : undefined}
-          poster={playFootage ? photoSet('/photos/chainsaw-trunk.jpg').src : undefined}
+          poster={loaded ? photoSet('/photos/arborist-felling-cut-tree-trunk.jpg').src : undefined}
           autoPlay
           muted
           loop
@@ -181,7 +190,7 @@ export default function HomeView() {
               ['Clear it', 'Chipper on site. Brush and rounds leave with us.'],
             ].map(([step, detail], i) => (
               <li key={step} className="flex flex-col gap-2 bg-bark-950/85 p-6">
-                <span className="mono text-[0.76rem] font-semibold leading-none text-rigging-500">
+                <span className="mono text-[0.76rem] font-semibold leading-none text-rigging-200">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="display h3 text-paper-50">{step}</h3>
@@ -197,7 +206,7 @@ export default function HomeView() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="eyebrow">Our work</p>
-              <h2 className="display h1 mt-3 text-heading">What the jobs actually look like</h2>
+              <h2 className="display h1 mt-3 text-heading">What the work involves</h2>
             </div>
             <Link to="/our-work" className="btn btn-outline">
               See the Full Gallery
@@ -266,6 +275,26 @@ export default function HomeView() {
         </div>
       </section>
 
+      <section className="below-fold pt-16 md:pt-24">
+        <div className="shell">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow">Tree guides</p>
+              <h2 className="display h1 mt-3 max-w-2xl text-heading">
+                What people ask before they call
+              </h2>
+            </div>
+            <Link to="/guides" className="btn btn-outline">
+              All Tree Guides
+            </Link>
+          </div>
+          <GuideCards
+            className="mt-10"
+            slugs={['tree-removal-cost', 'tree-permits-and-brush-pickup', 'tree-fell-on-house']}
+          />
+        </div>
+      </section>
+
       <section className="below-fold py-16 md:py-24">
         <div className="shell flex flex-col gap-10">
           <div className="flex flex-col gap-5">
@@ -289,7 +318,7 @@ export default function HomeView() {
 
       <section className="below-fold relative isolate overflow-hidden bg-canopy-800">
         <Photo
-          src="/photos/rigging.jpg"
+          src="/photos/arborist-rigging-limb-in-harness.jpg"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-20"
         />

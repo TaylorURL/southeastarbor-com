@@ -5,7 +5,8 @@ Website for a family-owned tree service in Pasadena, Texas. Each page is a finis
 ## Content
 
 - Business facts, services, towns, reviews and legal text come from `src/constants/*`. Page headings and copy sit in the view or component that shows them.
-- Add a town or a service to its list in `src/constants/*`, to `GROUPS` in `src/components/layout/Header.jsx`, and to `public/llms.txt`. The page is built from the list alone, but the menu and `llms.txt` are typed by hand.
+- Add a town, a service or a guide to its list in `src/constants/*`, to `GROUPS` in `src/components/layout/Header.jsx`, and to `public/llms.txt`. The page is built from the list alone, but the menu and `llms.txt` are typed by hand.
+- The longer text of a service, town or guide page is in the matching `*GuideConstants.js` or `GuideContentConstants.js`, keyed by slug, so the menu's bundle stays small. A new entry in a list needs one there too. City rules carry a link to the city's page in `sources`.
 - Set `stormMode` in `src/constants/companies/CompanyConstants.js` to show the storm banner, with the phone number, on every page.
 - The site has no form. Estimates are asked for by phone, and `src/components/sections/CallCard.jsx` shows the number and hours.
 - Put photos through `scripts/photos.sh` (640, 1080 and 1600 px WebP, each under a byte cap). Commit only the WebP files.

@@ -400,11 +400,11 @@ summary {
   }
 
   .btn-primary {
-    background: var(--rigging-500);
+    background: var(--rigging-600);
     color: var(--on-accent);
   }
   .btn-primary:hover {
-    background: var(--rigging-600);
+    background: color-mix(in srgb, var(--rigging-600) 85%, black);
   }
 
   .btn-ghost {

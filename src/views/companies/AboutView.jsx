@@ -31,7 +31,7 @@ export default function AboutView() {
         <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="prose-body max-w-2xl text-[1.05rem] leading-relaxed text-body">
             <p>
-              We are not a franchise and we are not a call centre that subcontracts the work out.
+              We are not a franchise and we are not a call center that subcontracts the work out.
             </p>
             <p>The person who quotes the job is on site the day it happens.</p>
             <p>The crew has been together long enough that nobody needs telling twice.</p>

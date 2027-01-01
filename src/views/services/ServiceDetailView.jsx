@@ -1,21 +1,27 @@
 import { Link, useParams } from 'react-router-dom';
 import NotFoundView from '../errors/NotFoundView';
 import { serviceBySlug, services } from '../../constants/services/ServiceConstants';
+import { serviceGuides } from '../../constants/services/ServiceGuideConstants';
 import { areas } from '../../constants/areas/AreaConstants';
 import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import {
   breadcrumbSchema,
+  faqSchema,
   serviceSchema,
   treeServiceSchema,
 } from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';
 import CallCard from '../../components/sections/CallCard';
+import ContentSections from '../../components/content/ContentSections';
+import FaqList from '../../components/content/FaqList';
+import GuideCards from '../../components/content/GuideCards';
 import Plate from '../../components/art/Plate';
 
 export default function ServiceDetailView() {
   const { slug } = useParams();
   const service = serviceBySlug(slug);
+  const guide = serviceGuides[slug];
   const searchName = service && (service.searchName || service.name);
 
   useSEO(
@@ -26,6 +32,7 @@ export default function ServiceDetailView() {
       jsonLd: [
         treeServiceSchema(),
         serviceSchema(service),
+        faqSchema(guide.faqs),
         breadcrumbSchema([
           { name: 'Home', path: '/' },
           { name: 'Services', path: '/services' },
@@ -54,7 +61,7 @@ export default function ServiceDetailView() {
 
       <section className="py-14 md:py-20">
         <div className="shell grid gap-12 lg:grid-cols-[1.15fr_420px]">
-          <div>
+          <div className="min-w-0">
             <div className="prose-body max-w-2xl text-[1.05rem] leading-relaxed text-body">
               {service.detail.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -98,13 +105,22 @@ export default function ServiceDetailView() {
               </div>
             )}
 
+            <div className="mt-12">
+              <ContentSections sections={guide.sections} />
+            </div>
+
+            <FaqList heading={`Questions about ${service.name.toLowerCase()}`} faqs={guide.faqs} />
+
+            <h2 className="mt-12 display h2 text-heading">Related guides</h2>
+            <GuideCards className="mt-4 sm:!grid-cols-3" slugs={guide.guides} />
+
             <h2 className="mt-12 display h2 text-heading">Where we do this work</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {areas.map((area) => (
                 <Link
                   key={area.slug}
                   to={`/service-areas/${area.slug}`}
-                  className="rounded border border-line bg-surface px-3 py-1.5 text-[0.88rem] font-medium text-link card-link"
+                  className="inline-flex min-h-11 items-center rounded border border-line bg-surface px-3 text-[0.88rem] font-medium text-link card-link"
                 >
                   {service.name} in {area.name}
                 </Link>

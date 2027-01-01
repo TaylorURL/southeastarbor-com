@@ -23,11 +23,11 @@ export default function OurWorkView() {
     <>
       <PhotoHero
         compact
-        image="/photos/climber-2.jpg"
+        image="/photos/tree-climber-cutting-high-limb.jpg"
         alt="An arborist high in a tree working on a limb"
         eyebrow="Our work"
         title="Tree work across southeast Harris County"
-        intro="A tree company is worth exactly what its photographs show. These are the kinds of jobs that go out of the Thornwood yard every week."
+        intro="Sectional takedowns, rigging over roofs, clearance pruning and storm cleanup, and what each one involves."
         crumbs={[{ name: 'Home', path: '/' }]}
       />
 
