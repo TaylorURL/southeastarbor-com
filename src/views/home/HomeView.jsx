@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { company, yearsInBusiness } from '../../constants/companies/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { areas } from '../../constants/areas/AreaConstants';
 import { reviews, reviewTotals } from '../../constants/reviews/ReviewConstants';
 import { gallery } from '../../constants/galleries/GalleryConstants';
+import { useYearsInBusiness } from '../../hooks/dates/useYear';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { treeServiceSchema, websiteSchema } from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';
@@ -15,7 +16,6 @@ import GuideCards from '../../components/content/GuideCards';
 import CallCard from '../../components/sections/CallCard';
 
 const proof = [
-  [`${yearsInBusiness}`, 'years', 'same family, same trucks'],
   [reviewTotals.google.rating, 'stars', `over ${reviewTotals.google.floor} Google reviews`],
   ['A+', 'bbb', 'accredited since 2016'],
   ['$0', 'up front', 'you pay when the yard is clean'],
@@ -27,6 +27,7 @@ const featured = services.filter((s) => ['tree-removal', 'storm-and-emergency'].
 const rest = services.filter((s) => !['tree-removal', 'storm-and-emergency'].includes(s.slug));
 
 export default function HomeView() {
+  const yearsInBusiness = useYearsInBusiness();
   // The video and its poster wait until the page is otherwise loaded: the video
   // outweighs every photo here, and loading it early leaves photo frames empty. Phones
   // and data savers keep the poster.
@@ -74,17 +75,19 @@ export default function HomeView() {
 
       <section className="border-y border-canopy-800 bg-canopy-700">
         <div className="shell grid grid-cols-2 gap-x-6 gap-y-7 py-9 md:grid-cols-5">
-          {proof.map(([figure, unit, note]) => (
-            <div key={note}>
-              <p className="flex items-baseline gap-2">
-                <span className="mono text-[1.85rem] font-semibold leading-none text-paper-50">
-                  {figure}
-                </span>
-                <span className="label !text-moss-200">{unit}</span>
-              </p>
-              <p className="mt-2 text-[0.83rem] leading-snug text-moss-200">{note}</p>
-            </div>
-          ))}
+          {[[yearsInBusiness, 'years', 'same family, same trucks'], ...proof].map(
+            ([figure, unit, note]) => (
+              <div key={note}>
+                <p className="flex items-baseline gap-2">
+                  <span className="mono text-[1.85rem] font-semibold leading-none text-paper-50">
+                    {figure}
+                  </span>
+                  <span className="label !text-moss-200">{unit}</span>
+                </p>
+                <p className="mt-2 text-[0.83rem] leading-snug text-moss-200">{note}</p>
+              </div>
+            ),
+          )}
         </div>
       </section>
 
