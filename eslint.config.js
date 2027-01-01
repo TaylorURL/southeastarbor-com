@@ -10,7 +10,7 @@ export default [
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2022,
-      globals: { ...globals.browser, __BUILD_VERSION__: 'readonly' },
+      globals: { ...globals.browser, __BUILD_VERSION__: 'readonly', __BUILD_YEAR__: 'readonly' },
       parserOptions: {
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },

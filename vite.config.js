@@ -20,7 +20,10 @@ const VENDOR = /node_modules\/(react|react-dom|react-router|react-router-dom|sch
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tokenColor],
-  define: { __BUILD_VERSION__: JSON.stringify(version) },
+  define: {
+    __BUILD_VERSION__: JSON.stringify(version),
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   server: { port: 5199, strictPort: true },
   build: {
     // Chrome 79 cannot parse optional chaining or ?? and refuses the whole module,

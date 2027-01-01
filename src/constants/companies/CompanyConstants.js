@@ -50,4 +50,3 @@ export const company = {
 };
 
 export const hasAddress = Boolean(company.address.street && company.address.city);
-export const yearsInBusiness = new Date().getFullYear() - company.foundedYear;

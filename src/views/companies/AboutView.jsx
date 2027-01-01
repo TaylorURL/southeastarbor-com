@@ -1,10 +1,12 @@
-import { company, yearsInBusiness } from '../../constants/companies/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
+import { useYearsInBusiness } from '../../hooks/dates/useYear';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
 import PageHeader from '../../components/sections/PageHeader';
 import EstimateCTA from '../../components/sections/EstimateCTA';
 
 export default function AboutView() {
+  const yearsInBusiness = useYearsInBusiness();
   useSEO({
     title: `About Southeast Arbor Care | Pasadena, TX Since ${company.foundedYear}`,
     description: `${company.owner} has run Southeast Arbor Care out of Pasadena for ${yearsInBusiness} years. Fully insured, BBB accredited, and paid only when the work is finished.`,

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import SplitRail from '@taylorurl/split-rail';
 import { company } from '../../constants/companies/CompanyConstants';
 import BrandMark from '../brand/BrandMark';
+import { useYear } from '../../hooks/dates/useYear';
 import { THEMES, useTheme } from '../../hooks/themes/useTheme';
 
 const profiles = [
@@ -36,6 +37,7 @@ function ThemeSwitch() {
 
 /** Services and towns are one tap away in the header, so the footer doesn't list them. */
 export default function Footer() {
+  const year = useYear();
   return (
     <footer className="bg-bark-950 pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pt-14 text-moss-200 sm:pb-4">
       <div className="shell pb-14">
@@ -90,8 +92,8 @@ export default function Footer() {
       <div className="border-t border-canopy-800">
         <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 text-[0.8rem] text-tan-300">
           <p>
-            © {new Date().getFullYear()} {company.legalName} · Family owned in{' '}
-            {company.address.city}, Texas since {company.foundedYear}
+            © {year} {company.legalName} · Family owned in {company.address.city}, Texas since{' '}
+            {company.foundedYear}
           </p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
             <Link
