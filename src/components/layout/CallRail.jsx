@@ -17,7 +17,7 @@ export default function CallRail() {
       </a>
       <Link
         to="/free-estimate"
-        className="pressable bg-rigging-500 py-3.5 text-center font-semibold text-white hover:bg-rigging-600"
+        className="pressable bg-rigging-600 py-3.5 text-center font-semibold text-white hover:opacity-90"
       >
         Free Estimate
       </Link>

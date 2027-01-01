@@ -23,7 +23,7 @@ const GROUPS = [
   {
     id: 'services',
     label: 'Services',
-    match: '/services',
+    match: ['/services', '/guides'],
     columns: [
       {
         heading: 'Taking It Down',
@@ -33,7 +33,14 @@ const GROUPS = [
       },
       {
         heading: 'Keeping It Standing',
-        items: ['tree-trimming-and-pruning', 'tree-health-and-feeding'].map(service),
+        items: [
+          ...['tree-trimming-and-pruning', 'tree-health-and-feeding'].map(service),
+          {
+            to: '/guides',
+            label: 'Tree Guides',
+            line: 'Costs, permits, storm damage and when to trim.',
+          },
+        ],
       },
     ],
     more: { to: '/services', label: 'All Services' },
@@ -69,7 +76,7 @@ const GROUPS = [
           {
             to: '/our-work',
             label: 'Our Work',
-            line: 'Photographs from jobs across southeast Harris County.',
+            line: 'The kinds of tree jobs we do, and what each involves.',
           },
         ],
       },
@@ -97,10 +104,10 @@ function Wordmark() {
     <Link
       to="/"
       className="pressable flex h-11 shrink-0 flex-col justify-center whitespace-nowrap leading-none hover:opacity-80 active:opacity-70"
-      aria-label="Southeast Arbor Care, home"
+      aria-label="Southeast Arbor Care, Home"
     >
       <span className="block font-display text-[0.95rem] font-extrabold tracking-[0.3em] text-link">
-        SOUTHEAST
+        SOUTHEAST{' '}
       </span>
       <span className="mt-1 block font-display text-[0.95rem] font-extrabold tracking-[0.3em] text-heading">
         ARBOR CARE

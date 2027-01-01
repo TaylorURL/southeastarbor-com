@@ -5,6 +5,7 @@ import BrandMark from '../brand/BrandMark';
 import { THEMES, useTheme } from '../../hooks/themes/useTheme';
 
 const profiles = [
+  ['Google', company.social.google],
   ['BBB', company.social.bbb],
   ['Facebook', company.social.facebook],
   ['Nextdoor', company.social.nextdoor],
@@ -15,7 +16,7 @@ function ThemeSwitch() {
   const [theme, setTheme] = useTheme();
   const options = [[null, 'Auto'], ...THEMES.map((t) => [t, t[0].toUpperCase() + t.slice(1)])];
   return (
-    <div role="group" aria-label="Colour Theme" className="flex gap-1">
+    <div role="group" aria-label="Color Theme" className="flex gap-1">
       {options.map(([value, label]) => (
         <button
           key={label}
@@ -92,7 +93,13 @@ export default function Footer() {
             © {new Date().getFullYear()} {company.legalName} · Family owned in{' '}
             {company.address.city}, Texas since {company.foundedYear}
           </p>
-          <nav aria-label="Legal" className="flex gap-5">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
+            <Link
+              to="/guides"
+              className="pressable inline-flex min-h-11 min-w-11 items-center justify-center hover:text-paper-50"
+            >
+              Tree Guides
+            </Link>
             <Link
               to="/contact"
               className="pressable inline-flex min-h-11 min-w-11 items-center justify-center hover:text-paper-50"

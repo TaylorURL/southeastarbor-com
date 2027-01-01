@@ -45,7 +45,7 @@ export default function FreeEstimateView() {
                   ],
                 ].map(([step, detail], i) => (
                   <li key={step} className="flex gap-4">
-                    <span className="mono text-[0.78rem] font-semibold text-rigging-500">
+                    <span className="mono text-[0.78rem] font-semibold text-accent-ink">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span>

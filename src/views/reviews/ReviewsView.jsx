@@ -8,17 +8,21 @@ import EstimateCTA from '../../components/sections/EstimateCTA';
 import BrandMark from '../../components/brand/BrandMark';
 
 const profiles = [
-  { label: 'Google', href: company.social.google, note: 'The reviews on our map listing' },
-  { label: 'Yelp', href: company.social.yelp, note: '29 reviews, 40 photos' },
+  {
+    label: 'Google',
+    href: company.social.google,
+    note: `${reviewTotals.google.rating} stars, over ${reviewTotals.google.floor} reviews`,
+  },
+  { label: 'Yelp', href: company.social.yelp, note: 'Reviews and customer photos' },
   { label: 'BBB', href: company.social.bbb, note: 'A+ and accredited since 2016' },
-  { label: 'Nextdoor', href: company.social.nextdoor, note: '49 neighborhood faves' },
+  { label: 'Nextdoor', href: company.social.nextdoor, note: 'Recommended by neighbors' },
 ].filter((profile) => profile.href);
 
 export default function ReviewsView() {
   useSEO({
     title: 'Reviews of Southeast Arbor Care | Pasadena, TX',
     description:
-      'What customers say about Southeast Arbor Care, a family-owned tree service in Pasadena, TX, with links to its Yelp, BBB and Nextdoor pages.',
+      'What customers say about Southeast Arbor Care, a family-owned tree service in Pasadena, TX, with links to its Google, Yelp, BBB and Nextdoor pages.',
     path: '/reviews',
     jsonLd: [
       breadcrumbSchema([

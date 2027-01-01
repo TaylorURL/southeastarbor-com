@@ -41,7 +41,7 @@ export const company = {
 
   /** Filled in as each profile is claimed and verified. */
   social: {
-    google: '',
+    google: 'https://www.google.com/maps?cid=3685843864363973005',
     facebook: 'https://www.facebook.com/southeastarborcare/',
     nextdoor: 'https://nextdoor.com/pages/southeast-arbor-care-pasadena-tx/',
     yelp: 'https://www.yelp.com/biz/southeast-arbor-care-pasadena',

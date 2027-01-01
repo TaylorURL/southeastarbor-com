@@ -6,6 +6,8 @@ export const reviewTotals = {
   count: null,
   label: 'Thousands of reviews',
   sources: 'every platform we are listed on',
+  /** Read from the Google listing; stated as a floor so it stays true as more come in. */
+  google: { rating: '5.0', floor: 260 },
 };
 
 export const reviews = [
@@ -15,7 +17,7 @@ export const reviews = [
     snippet:
       '…took the time to listen to my concerns about the oversized tree… I could not be happier with the experience.',
     author: 'Diane M.',
-    where: 'Google · 6 months ago',
+    where: 'Google',
   },
   {
     quote:
@@ -23,11 +25,11 @@ export const reviews = [
     snippet:
       'What a great crew you have… they left my yard looking better than what I started with.',
     author: 'Jennifer C.',
-    where: 'Google · 5 months ago',
+    where: 'Google',
   },
   {
     quote: 'Excellent service. Great communication. Highly recommend.',
     author: 'Stephanie N.',
-    where: 'Google · 9 months ago',
+    where: 'Google',
   },
 ];

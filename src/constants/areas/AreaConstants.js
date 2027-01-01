@@ -3,7 +3,7 @@
 export const areas = [
   {
     slug: 'pasadena',
-    image: '/photos/chipper.jpg',
+    image: '/photos/brush-chipper-driveway-cleanup.jpg',
     alt: 'A worker feeding brush into a chipper on a suburban driveway',
     name: 'Pasadena',
     description:
@@ -15,7 +15,7 @@ export const areas = [
   },
   {
     slug: 'deer-park',
-    image: '/photos/rigging.jpg',
+    image: '/photos/arborist-rigging-limb-in-harness.jpg',
     alt: 'An arborist sitting out on a limb in a harness with a chainsaw and rigging lines',
     name: 'Deer Park',
     description:
@@ -27,7 +27,7 @@ export const areas = [
   },
   {
     slug: 'la-porte',
-    image: '/photos/storm.jpg',
+    image: '/photos/storm-uprooted-tree-in-street.jpg',
     alt: 'A tree uprooted across a residential street after a storm',
     name: 'La Porte',
     description:
@@ -39,7 +39,7 @@ export const areas = [
   },
   {
     slug: 'clear-lake-and-webster',
-    image: '/photos/oak-canopy.jpg',
+    image: '/photos/mature-live-oak-canopy.jpg',
     alt: 'Looking up through a mature live oak canopy hung with Spanish moss',
     name: 'Clear Lake & Webster',
     description:
@@ -51,7 +51,7 @@ export const areas = [
   },
   {
     slug: 'baytown',
-    image: '/photos/chainsaw-trunk.jpg',
+    image: '/photos/arborist-felling-cut-tree-trunk.jpg',
     alt: 'An arborist making a felling cut into a trunk with a chainsaw',
     name: 'Baytown',
     description:
@@ -63,7 +63,7 @@ export const areas = [
   },
   {
     slug: 'southeast-houston',
-    image: '/photos/climber-2.jpg',
+    image: '/photos/tree-climber-cutting-high-limb.jpg',
     alt: 'An arborist high in a tree working on a limb',
     name: 'Southeast Houston',
     description:

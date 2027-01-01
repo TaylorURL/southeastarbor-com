@@ -1,4 +1,5 @@
 import { company, hasAddress } from '../../constants/companies/CompanyConstants.js';
+import { services } from '../../constants/services/ServiceConstants.js';
 import { areas } from '../../constants/areas/AreaConstants.js';
 
 const placeFor = (area) => ({ '@type': 'Place', name: `${area.name}, TX` });
@@ -16,7 +17,7 @@ export function treeServiceSchema() {
     name: company.legalName,
     url: company.url,
     description: company.tagline,
-    image: `${company.url}/icon-512.png`,
+    image: [`${company.url}/og.jpg`, `${company.url}/icon-512.png`],
     logo: `${company.url}/icon-512.png`,
     telephone: company.phone,
     foundingDate: String(company.foundedYear),
@@ -48,6 +49,19 @@ export function treeServiceSchema() {
     };
   }
   schema.areaServed = areas.map(placeFor);
+  schema.hasOfferCatalog = {
+    '@type': 'OfferCatalog',
+    name: 'Tree services',
+    itemListElement: services.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: service.searchName || service.name,
+        url: `${company.url}/services/${service.slug}`,
+      },
+    })),
+  };
+  if (company.social.google) schema.hasMap = company.social.google;
 
   const profiles = Object.values(company.social).filter(Boolean);
   if (profiles.length) schema.sameAs = profiles;
@@ -78,6 +92,32 @@ export function areaServiceSchema(area) {
     provider: { '@id': `${company.url}/#business` },
     url: `${company.url}/service-areas/${area.slug}`,
     areaServed: placeFor(area),
+  };
+}
+
+/** The page has to show the same questions and answers. */
+export function faqSchema(faqs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  };
+}
+
+export function articleSchema(guide) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.description,
+    image: `${company.url}/og.jpg`,
+    mainEntityOfPage: `${company.url}/guides/${guide.slug}`,
+    author: { '@id': `${company.url}/#business` },
+    publisher: { '@id': `${company.url}/#business` },
   };
 }
 

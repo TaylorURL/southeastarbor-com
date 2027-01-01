@@ -1,6 +1,7 @@
 import { createElement, lazy } from 'react';
 import { services } from '../../constants/services/ServiceConstants.js';
 import { areas } from '../../constants/areas/AreaConstants.js';
+import { guides } from '../../constants/guides/GuideConstants.js';
 import { loadNotFound, routePages } from '../../constants/routes/RouteConstants.js';
 import { retrying } from './RouteRecoveryService.js';
 
@@ -25,6 +26,7 @@ export const notFound = page(loadNotFound);
 export const paths = routes.flatMap((route) => {
   if (route.path === '/services/:slug') return services.map((s) => `/services/${s.slug}`);
   if (route.path === '/service-areas/:slug') return areas.map((a) => `/service-areas/${a.slug}`);
+  if (route.path === '/guides/:slug') return guides.map((g) => `/guides/${g.slug}`);
   return [route.path];
 });
 

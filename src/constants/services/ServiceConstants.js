@@ -3,14 +3,14 @@
 export const services = [
   {
     slug: 'tree-removal',
-    image: '/photos/hero-topping.jpg',
+    image: '/photos/tree-removal-climber-sectioning-trunk.jpg',
     alt: 'A climber roped into the spar, sectioning the trunk down from the top',
     name: 'Tree Removal',
     description:
       'Tree removal in Pasadena, TX and southeast Harris County: takedowns over roofs and fences, rigged down in sections and hauled off the same day.',
     short: 'Full takedowns in tight yards, over roofs and fences, rigged down piece by piece.',
     intro:
-      'Most removals in Pasadena are not open-field drops. They are a water oak eighteen feet from a bedroom, a pine leaning over a neighbour’s fence, a pecan with a split leader above a driveway. Those come down in sections, on rope, with the landing zone controlled.',
+      'Most removals in Pasadena are not open-field drops. They are a water oak eighteen feet from a bedroom, a pine leaning over a neighbor’s fence, a pecan with a split leader above a driveway. Those come down in sections, on rope, with the landing zone controlled.',
     detail: [
       'We rig from the tree rather than parking a crane across your lawn wherever the site allows it, which keeps the grass and the sprinkler heads intact.',
       'Every removal includes hauling. Limbs, trunk rounds and the brush that comes with them leave the same day, and the ground gets raked before the truck does.',
@@ -25,7 +25,7 @@ export const services = [
   },
   {
     slug: 'tree-trimming-and-pruning',
-    image: '/photos/trimming.jpg',
+    image: '/photos/tree-trimming-arborist-above-building.jpg',
     alt: 'An arborist in harness working out along a limb above a building',
     name: 'Trimming & Pruning',
     searchName: 'Tree Trimming & Pruning',
@@ -48,7 +48,7 @@ export const services = [
   },
   {
     slug: 'stump-grinding',
-    image: '/photos/stump.jpg',
+    image: '/photos/cut-tree-trunk-rounds-on-lawn.jpg',
     alt: 'Trunk rounds bucked on the lawn with the sawdust still lying around them',
     name: 'Stump Grinding',
     description:
@@ -70,7 +70,7 @@ export const services = [
   },
   {
     slug: 'storm-and-emergency',
-    image: '/photos/storm.jpg',
+    image: '/photos/storm-uprooted-tree-in-street.jpg',
     alt: 'A tree uprooted across a residential street after a storm',
     name: 'Storm & Emergency',
     searchName: 'Emergency Tree Service',
@@ -94,7 +94,7 @@ export const services = [
   },
   {
     slug: 'lot-clearing',
-    image: '/photos/chipper.jpg',
+    image: '/photos/brush-chipper-driveway-cleanup.jpg',
     alt: 'Brush being fed into a chipper on a suburban driveway',
     name: 'Lot Clearing',
     description:
@@ -116,7 +116,7 @@ export const services = [
   },
   {
     slug: 'tree-health-and-feeding',
-    image: '/photos/oak-canopy.jpg',
+    image: '/photos/mature-live-oak-canopy.jpg',
     alt: 'Looking up through a mature live oak canopy hung with Spanish moss',
     name: 'Tree Health & Feeding',
     description:
