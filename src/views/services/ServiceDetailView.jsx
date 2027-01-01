@@ -4,7 +4,11 @@ import { serviceBySlug, services } from '../../constants/services/ServiceConstan
 import { areas } from '../../constants/areas/AreaConstants';
 import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
-import { breadcrumbSchema, serviceSchema } from '../../utils/seo/StructuredDataUtility';
+import {
+  breadcrumbSchema,
+  serviceSchema,
+  treeServiceSchema,
+} from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';
 import CallCard from '../../components/sections/CallCard';
 import Plate from '../../components/art/Plate';
@@ -12,13 +16,15 @@ import Plate from '../../components/art/Plate';
 export default function ServiceDetailView() {
   const { slug } = useParams();
   const service = serviceBySlug(slug);
+  const searchName = service && (service.searchName || service.name);
 
   useSEO(
     service && {
-      title: `${service.name} in Pasadena, TX | Southeast Arbor Care`,
-      description: service.short,
+      title: `${searchName} in Pasadena, TX | Southeast Arbor Care`,
+      description: service.description,
       path: `/services/${service.slug}`,
       jsonLd: [
+        treeServiceSchema(),
         serviceSchema(service),
         breadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -38,7 +44,7 @@ export default function ServiceDetailView() {
         image={service.image}
         alt={service.alt}
         eyebrow={service.urgent ? 'Answered after hours' : 'Service'}
-        title={`${service.name} in Pasadena and southeast Harris County`}
+        title={`${searchName} in Pasadena and southeast Harris County`}
         intro={service.intro}
         crumbs={[
           { name: 'Home', path: '/' },

@@ -1,6 +1,6 @@
 import { company, yearsInBusiness } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
-import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
 import PageHeader from '../../components/sections/PageHeader';
 import EstimateCTA from '../../components/sections/EstimateCTA';
 
@@ -10,6 +10,7 @@ export default function AboutView() {
     description: `${company.owner} has run Southeast Arbor Care out of Pasadena for ${yearsInBusiness} years. Fully insured, BBB accredited, and paid only when the work is finished.`,
     path: '/about',
     jsonLd: [
+      treeServiceSchema(),
       breadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'About', path: '/about' },
@@ -21,7 +22,7 @@ export default function AboutView() {
     <>
       <PageHeader
         eyebrow="About"
-        title={`${yearsInBusiness} years, one family, the same trucks`}
+        title={`${yearsInBusiness} years of tree work in Pasadena, one family`}
         intro={`${company.owner} started Southeast Arbor Care in ${company.foundedYear} and still walks most of the estimates himself.`}
         crumbs={[{ name: 'Home', path: '/' }]}
       />

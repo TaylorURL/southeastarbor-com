@@ -5,16 +5,10 @@ import { company } from '../../constants/companies/CompanyConstants.js';
 /** One call per page declares every head tag crawlers read; the build writes them into
  * the HTML. Titles get no brand suffix: search results cut them at about 60 characters. */
 const SEO_MARK = 'data-seo';
-const DEFAULT_IMAGE = '/og.jpg';
+/** The one share card, 1200 by 630. */
+const SHARE_IMAGE = '/og.jpg';
 
-export function headFor({
-  title,
-  description,
-  path = '/',
-  robots = 'index,follow',
-  image = DEFAULT_IMAGE,
-  jsonLd = [],
-}) {
+export function headFor({ title, description, path = '/', robots = 'index,follow', jsonLd = [] }) {
   const canonical = `${company.url}${path === '/' ? '' : path}`;
   return {
     title,
@@ -24,14 +18,18 @@ export function headFor({
       ['name', 'robots', robots],
       ['property', 'og:type', 'website'],
       ['property', 'og:site_name', company.name],
+      ['property', 'og:locale', 'en_US'],
       ['property', 'og:title', title],
       ['property', 'og:description', description],
       ['property', 'og:url', canonical],
-      ['property', 'og:image', `${company.url}${image}`],
+      ['property', 'og:image', `${company.url}${SHARE_IMAGE}`],
+      ['property', 'og:image:width', '1200'],
+      ['property', 'og:image:height', '630'],
+      ['property', 'og:image:alt', `${company.name}: ${company.tagline}`],
       ['name', 'twitter:card', 'summary_large_image'],
       ['name', 'twitter:title', title],
       ['name', 'twitter:description', description],
-      ['name', 'twitter:image', `${company.url}${image}`],
+      ['name', 'twitter:image', `${company.url}${SHARE_IMAGE}`],
     ].filter(([, , content]) => content),
     jsonLd: jsonLd.filter(Boolean),
   };

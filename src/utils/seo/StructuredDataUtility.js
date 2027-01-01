@@ -1,10 +1,12 @@
 import { company, hasAddress } from '../../constants/companies/CompanyConstants.js';
-import { reviewTotals } from '../../constants/reviews/ReviewConstants.js';
 import { areas } from '../../constants/areas/AreaConstants.js';
 
-/** Google drops a block with a field it cannot verify, so an optional field that is
- * blank in `company` is left out, not sent empty. */
-export function treeServiceSchema(areaNames = []) {
+const placeFor = (area) => ({ '@type': 'Place', name: `${area.name}, TX` });
+
+/** The business as every page describes it: one `@id` has to carry the same facts
+ * wherever it appears. Google drops a block with a field it cannot verify, so a field
+ * that is blank in `company` is left out, not sent empty. */
+export function treeServiceSchema() {
   const schema = {
     '@context': 'https://schema.org',
     // schema.org has no tree-service type; a home and construction business is
@@ -14,8 +16,11 @@ export function treeServiceSchema(areaNames = []) {
     name: company.legalName,
     url: company.url,
     description: company.tagline,
+    image: `${company.url}/icon-512.png`,
+    logo: `${company.url}/icon-512.png`,
     telephone: company.phone,
     foundingDate: String(company.foundedYear),
+    founder: { '@type': 'Person', name: company.owner },
   };
 
   if (hasAddress) {
@@ -34,19 +39,18 @@ export function treeServiceSchema(areaNames = []) {
     };
   }
 
-  if (company.openingHours.length) schema.openingHours = company.openingHours;
-  if (areaNames.length) schema.areaServed = areaNames.map((name) => ({ '@type': 'Place', name }));
+  if (company.openingHours) {
+    schema.openingHoursSpecification = {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: company.openingHours.days,
+      opens: company.openingHours.opens,
+      closes: company.openingHours.closes,
+    };
+  }
+  schema.areaServed = areas.map(placeFor);
 
   const profiles = Object.values(company.social).filter(Boolean);
   if (profiles.length) schema.sameAs = profiles;
-
-  if (reviewTotals.count) {
-    schema.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: String(reviewTotals.rating),
-      reviewCount: String(reviewTotals.count),
-    };
-  }
 
   return schema;
 }
@@ -55,12 +59,25 @@ export function serviceSchema(service) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: service.name,
-    serviceType: service.name,
-    description: service.short,
+    name: service.searchName || service.name,
+    serviceType: service.searchName || service.name,
+    description: service.description,
     provider: { '@id': `${company.url}/#business` },
     url: `${company.url}/services/${service.slug}`,
-    areaServed: areas.map((area) => ({ '@type': 'City', name: `${area.name}, TX` })),
+    areaServed: areas.map(placeFor),
+  };
+}
+
+export function areaServiceSchema(area) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Tree service in ${area.name}, TX`,
+    serviceType: 'Tree service',
+    description: area.description,
+    provider: { '@id': `${company.url}/#business` },
+    url: `${company.url}/service-areas/${area.slug}`,
+    areaServed: placeFor(area),
   };
 }
 

@@ -1,10 +1,13 @@
-/** One page per service: a service with no page gives Google nothing to rank. */
+/** One page per service: a service with no page gives Google nothing to rank. `searchName`
+ * is what people type when it differs from the menu's shorter `name`. */
 export const services = [
   {
     slug: 'tree-removal',
     image: '/photos/hero-topping.jpg',
     alt: 'A climber roped into the spar, sectioning the trunk down from the top',
     name: 'Tree Removal',
+    description:
+      'Tree removal in Pasadena, TX and southeast Harris County: takedowns over roofs and fences, rigged down in sections and hauled off the same day.',
     short: 'Full takedowns in tight yards, over roofs and fences, rigged down piece by piece.',
     intro:
       'Most removals in Pasadena are not open-field drops. They are a water oak eighteen feet from a bedroom, a pine leaning over a neighbour’s fence, a pecan with a split leader above a driveway. Those come down in sections, on rope, with the landing zone controlled.',
@@ -25,6 +28,9 @@ export const services = [
     image: '/photos/trimming.jpg',
     alt: 'An arborist in harness working out along a limb above a building',
     name: 'Trimming & Pruning',
+    searchName: 'Tree Trimming & Pruning',
+    description:
+      'Tree trimming and pruning in Pasadena, TX: crown thinning, deadwood removal, and clearance from roofs, gutters and power drops. No topping, ever.',
     short: 'Crown thinning, deadwood, and clearance from roofs and power drops.',
     intro:
       'A tree that gets trimmed properly lives longer and drops less. A tree that gets topped grows back weak, dense and dangerous, and the Gulf Coast hands you a storm every year to prove it.',
@@ -45,6 +51,8 @@ export const services = [
     image: '/photos/stump.jpg',
     alt: 'Trunk rounds bucked on the lawn with the sawdust still lying around them',
     name: 'Stump Grinding',
+    description:
+      'Stump grinding in Pasadena, TX: ground six to ten inches below grade, surface roots included, with the chips raked back or hauled off.',
     short: 'Ground six to ten inches below grade, chips raked back or hauled off.',
     intro:
       'A ground stump is the difference between a yard that is finished and a yard with a scar in it. We grind well below grade so you can sod it, plant it or run a fence line straight through it.',
@@ -65,6 +73,9 @@ export const services = [
     image: '/photos/storm.jpg',
     alt: 'A tree uprooted across a residential street after a storm',
     name: 'Storm & Emergency',
+    searchName: 'Emergency Tree Service',
+    description:
+      'Emergency tree service in Pasadena, Deer Park, La Porte and Clear Lake: trees on roofs, split leaders and hangers, with calls answered after hours.',
     short: 'Hurricane season work: split leaders, hangers, and trees on a roof.',
     urgent: true,
     intro:
@@ -86,6 +97,8 @@ export const services = [
     image: '/photos/chipper.jpg',
     alt: 'Brush being fed into a chipper on a suburban driveway',
     name: 'Lot Clearing',
+    description:
+      'Lot clearing in Pasadena, TX: residential and commercial lots, fence lines and right-of-way, cleared to grade or thinned around the trees worth keeping.',
     short: 'Residential and commercial lots cleared to grade for building or fencing.',
     intro:
       'Clearing a lot is a different job from taking down a tree, and pricing it by the tree is how people end up surprised. We walk it, count it and quote the lot.',
@@ -106,6 +119,8 @@ export const services = [
     image: '/photos/oak-canopy.jpg',
     alt: 'Looking up through a mature live oak canopy hung with Spanish moss',
     name: 'Tree Health & Feeding',
+    description:
+      'Tree health care in Pasadena, TX: deep-root fertilization, oak wilt and canker inspection, borer and pest treatment, cabling and bracing.',
     short: 'Deep-root fertilization, disease and pest inspection, cabling and bracing.',
     intro:
       'The cheapest tree work is the work that keeps a tree standing. Gulf Coast soil is heavy clay with a high water table, and a tree that looks thin at the top is usually telling you something about its roots.',

@@ -26,7 +26,11 @@ export const company = {
     { days: 'Sunday', hours: 'Closed' },
   ],
   /** Schema.org spelling of the same hours. */
-  openingHours: ['Mo-Sa 08:00-18:00'],
+  openingHours: {
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '08:00',
+    closes: '18:00',
+  },
   afterHoursNote: 'Storm and emergency calls are answered after hours.',
 
   /** True after a named storm: shows the emergency bar above every page. */

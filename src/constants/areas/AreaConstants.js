@@ -4,7 +4,10 @@ export const areas = [
   {
     slug: 'pasadena',
     image: '/photos/chipper.jpg',
+    alt: 'A worker feeding brush into a chipper on a suburban driveway',
     name: 'Pasadena',
+    description:
+      'Tree removal, trimming, stump grinding and storm cleanup in Pasadena, TX, from a family-owned shop on Thornwood Drive. Free estimates.',
     zips: '77501 – 77507',
     lede: 'Home base. The shop is on Thornwood Drive, which means most Pasadena calls get looked at the same week.',
     local:
@@ -13,7 +16,10 @@ export const areas = [
   {
     slug: 'deer-park',
     image: '/photos/rigging.jpg',
+    alt: 'An arborist sitting out on a limb in a harness with a chainsaw and rigging lines',
     name: 'Deer Park',
+    description:
+      'Tree removal, trimming, stump grinding and storm cleanup in Deer Park, TX, ten minutes from our Pasadena shop. Free estimates.',
     zips: '77536',
     lede: 'Ten minutes east. We have worked Deer Park as long as we have worked Pasadena.',
     local:
@@ -22,7 +28,10 @@ export const areas = [
   {
     slug: 'la-porte',
     image: '/photos/storm.jpg',
+    alt: 'A tree uprooted across a residential street after a storm',
     name: 'La Porte',
+    description:
+      'Tree removal, trimming, stump grinding and storm cleanup in La Porte, TX, with salt air and storm exposure factored in. Free estimates.',
     zips: '77571',
     lede: 'Bay-side work, with everything salt air does to a tree factored into the quote.',
     local:
@@ -31,7 +40,10 @@ export const areas = [
   {
     slug: 'clear-lake-and-webster',
     image: '/photos/oak-canopy.jpg',
+    alt: 'Looking up through a mature live oak canopy hung with Spanish moss',
     name: 'Clear Lake & Webster',
+    description:
+      'Tree trimming, removal, stump grinding and storm cleanup in Clear Lake and Webster, TX, including mature live oaks. Free estimates.',
     zips: '77058, 77598',
     lede: 'The NASA Road 1 corridor, including the older Clear Lake neighborhoods with mature canopy.',
     local:
@@ -40,7 +52,10 @@ export const areas = [
   {
     slug: 'baytown',
     image: '/photos/chainsaw-trunk.jpg',
+    alt: 'An arborist making a felling cut into a trunk with a chainsaw',
     name: 'Baytown',
+    description:
+      'Tree removal, trimming, stump grinding and storm cleanup in Baytown, TX, from older pecan and hackberry to pines. Free estimates.',
     zips: '77520 – 77523',
     lede: 'East of the ship channel. Scheduled in blocks, so Baytown jobs go out together.',
     local:
@@ -49,7 +64,10 @@ export const areas = [
   {
     slug: 'southeast-houston',
     image: '/photos/climber-2.jpg',
+    alt: 'An arborist high in a tree working on a limb',
     name: 'Southeast Houston',
+    description:
+      'Tree removal, trimming, stump grinding and storm cleanup in southeast Houston, TX, rigged for tight lots inside Beltway 8. Free estimates.',
     zips: 'Inside the Beltway',
     lede: 'The southeast side inside Beltway 8, where access is usually the hard part.',
     local:

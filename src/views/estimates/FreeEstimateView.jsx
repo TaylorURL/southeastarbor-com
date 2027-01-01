@@ -1,5 +1,4 @@
 import { company } from '../../constants/companies/CompanyConstants';
-import { areas } from '../../constants/areas/AreaConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
 import PageHeader from '../../components/sections/PageHeader';
@@ -11,7 +10,7 @@ export default function FreeEstimateView() {
     description: `Call Southeast Arbor Care at ${company.phone} for a free tree estimate in Pasadena, TX. No obligation, and nothing charged until the work is finished.`,
     path: '/free-estimate',
     jsonLd: [
-      treeServiceSchema(areas.map((a) => a.name)),
+      treeServiceSchema(),
       breadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'Free Estimate', path: '/free-estimate' },
@@ -23,8 +22,8 @@ export default function FreeEstimateView() {
     <>
       <PageHeader
         eyebrow="Free estimate"
-        title="Tell us what the tree is doing"
-        intro="Call and we set a time to come out and walk the job with you. The estimate is free."
+        title="Free tree estimates in Pasadena, Texas"
+        intro="Call and tell us what the tree is doing. We set a time to come out and walk the job with you, and there is no charge for it."
         crumbs={[{ name: 'Home', path: '/' }]}
       />
 

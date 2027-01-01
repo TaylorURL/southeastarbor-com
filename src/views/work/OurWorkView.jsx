@@ -9,7 +9,7 @@ export default function OurWorkView() {
   useSEO({
     title: 'Our Work: Tree Removal and Trimming | Southeast Arbor Care',
     description:
-      'Photographs of the work: sectional takedowns, rigging over structures, storm response, stump grinding and clearance pruning across southeast Harris County.',
+      'The tree jobs we do across southeast Harris County: sectional takedowns, rigging over structures, storm response, stump grinding and clearance pruning.',
     path: '/our-work',
     jsonLd: [
       breadcrumbSchema([
@@ -26,7 +26,7 @@ export default function OurWorkView() {
         image="/photos/climber-2.jpg"
         alt="An arborist high in a tree working on a limb"
         eyebrow="Our work"
-        title="The jobs, not the brochure"
+        title="Tree work across southeast Harris County"
         intro="A tree company is worth exactly what its photographs show. These are the kinds of jobs that go out of the Thornwood yard every week."
         crumbs={[{ name: 'Home', path: '/' }]}
       />

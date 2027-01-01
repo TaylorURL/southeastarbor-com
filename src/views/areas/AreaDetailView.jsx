@@ -4,7 +4,11 @@ import { areaBySlug, areas } from '../../constants/areas/AreaConstants';
 import { services } from '../../constants/services/ServiceConstants';
 import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
-import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
+import {
+  areaServiceSchema,
+  breadcrumbSchema,
+  treeServiceSchema,
+} from '../../utils/seo/StructuredDataUtility';
 import PhotoHero from '../../components/sections/PhotoHero';
 import CallCard from '../../components/sections/CallCard';
 
@@ -15,10 +19,11 @@ export default function AreaDetailView() {
   useSEO(
     area && {
       title: `${area.name}, TX Tree Service | Southeast Arbor Care`,
-      description: `Tree removal, trimming, stump grinding and storm cleanup in ${area.name}, Texas. ${area.lede}`,
+      description: area.description,
       path: `/service-areas/${area.slug}`,
       jsonLd: [
-        treeServiceSchema([area.name]),
+        treeServiceSchema(),
+        areaServiceSchema(area),
         breadcrumbSchema([
           { name: 'Home', path: '/' },
           { name: 'Service Areas', path: '/service-areas' },
@@ -35,7 +40,7 @@ export default function AreaDetailView() {
       <PhotoHero
         compact
         image={area.image}
-        alt=""
+        alt={area.alt}
         eyebrow={`${area.name} · ${area.zips}`}
         title={`Tree service in ${area.name}, Texas`}
         intro={area.lede}
