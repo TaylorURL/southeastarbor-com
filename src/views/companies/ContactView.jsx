@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { company } from '../../constants/companies/CompanyConstants';
-import { areas } from '../../constants/areas/AreaConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, treeServiceSchema } from '../../utils/seo/StructuredDataUtility';
 import PageHeader from '../../components/sections/PageHeader';
@@ -16,10 +15,10 @@ const profiles = [
 export default function ContactView() {
   useSEO({
     title: 'Contact Southeast Arbor Care | Pasadena, TX',
-    description: `Call Southeast Arbor Care at ${company.phone}, Monday to Saturday 8 to 6. The shop is at ${company.address.street} in Pasadena, Texas. ${company.afterHoursNote}`,
+    description: `Call ${company.phone}, Monday to Saturday 8 to 6, or after hours for storm emergencies. Shop at ${company.address.street}, Pasadena, TX ${company.address.zip}.`,
     path: '/contact',
     jsonLd: [
-      treeServiceSchema(areas.map((a) => a.name)),
+      treeServiceSchema(),
       breadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'Contact', path: '/contact' },

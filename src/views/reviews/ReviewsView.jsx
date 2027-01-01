@@ -17,7 +17,8 @@ const profiles = [
 export default function ReviewsView() {
   useSEO({
     title: 'Reviews of Southeast Arbor Care | Pasadena, TX',
-    description: `${reviewTotals.label} across ${reviewTotals.sources}, averaging ${reviewTotals.rating} stars. Read them and leave one.`,
+    description:
+      'What customers say about Southeast Arbor Care, a family-owned tree service in Pasadena, TX, with links to its Yelp, BBB and Nextdoor pages.',
     path: '/reviews',
     jsonLd: [
       breadcrumbSchema([

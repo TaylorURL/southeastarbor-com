@@ -25,7 +25,7 @@ export default function ServicesView() {
     <>
       <PageHeader
         eyebrow="What we do"
-        title="Tree work, priced in person and written down"
+        title="Tree services in Pasadena, priced in person and written down"
         intro="Every job gets walked before it gets quoted. Nothing is estimated over the phone from a description, because a tree that sounds simple over the phone is the one that is leaning over a gas meter."
         crumbs={[{ name: 'Home', path: '/' }]}
       />

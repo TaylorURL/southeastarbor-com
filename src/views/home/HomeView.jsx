@@ -44,7 +44,7 @@ export default function HomeView() {
     description:
       'Family-owned tree removal, trimming, stump grinding and storm cleanup in Pasadena, Deer Park, La Porte and Clear Lake. Since 1991.',
     path: '/',
-    jsonLd: [websiteSchema(), treeServiceSchema(areas.map((a) => a.name))],
+    jsonLd: [websiteSchema(), treeServiceSchema()],
   });
 
   return (
@@ -53,7 +53,7 @@ export default function HomeView() {
         image="/photos/hero-topping.jpg"
         alt="A climber roped into the spar of a tall trunk, cutting a section away against a clear blue sky"
         eyebrow="Pasadena · Deer Park · La Porte · Clear Lake · Houston"
-        title="The tree guys your neighbors already call."
+        title="The Pasadena tree service your neighbors already call."
         intro={`Removal, trimming, stump grinding and storm cleanup across southeast Harris County. Family owned since ${company.foundedYear}, fully insured, and we do not take a dollar until the job is done and the yard is clean.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row">

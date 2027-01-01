@@ -10,7 +10,7 @@ export default function ServiceAreasView() {
   useSEO({
     title: 'Tree Service Areas Near Pasadena, TX | Southeast Arbor Care',
     description:
-      'Southeast Arbor Care works Pasadena, Deer Park, La Porte, Clear Lake and Webster, Baytown and southeast Houston. One page for each, with what the trees there actually need.',
+      'Southeast Arbor Care serves Pasadena, Deer Park, La Porte, Clear Lake, Webster, Baytown and southeast Houston from its shop in Pasadena, Texas.',
     path: '/service-areas',
     jsonLd: [
       breadcrumbSchema([
@@ -24,7 +24,7 @@ export default function ServiceAreasView() {
     <>
       <PageHeader
         eyebrow="Where we work"
-        title="Six towns, and we have been driving to all of them for years"
+        title="Tree service in Pasadena and the towns around it"
         intro="The shop is on Thornwood Drive in Pasadena. Everything below is inside a comfortable morning of it, which is why the trucks get there when we say they will."
         crumbs={[{ name: 'Home', path: '/' }]}
       />
